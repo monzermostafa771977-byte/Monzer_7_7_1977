@@ -1,943 +1,165 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#0f766e">
-<title>Monzer App - مُنذِر (v16.1 Ultimate Data Safe)</title>
-<link rel="manifest" href="manifest.json">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%232dd4bf'/%3E%3Cstop offset='1' stop-color='%230f766e'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='120' fill='url(%23g)'/%3E%3Ccircle cx='256' cy='262' r='140' fill='none' stroke='white' stroke-width='30'/%3E%3Cpath d='M256 176v90l62 40' fill='none' stroke='white' stroke-width='30' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='380' cy='132' r='42' fill='%23fbbf24' stroke='%230f766e' stroke-width='14'/%3E%3C/svg%3E">
-<style>
-:root{
-  --bg:#f8fafc;--card:#ffffff;--tx:#0f172a;--mu:#64748b;--pr:#0f766e;--pr-hover:#115e59;--prt:#ffffff;
-  --bd:#e2e8f0;--wr:#dc2626;--wb:#fef2f2;--ok:#16a34a;--okb:#f0fdf4;--info:#2563eb;--infob:#eff6ff;
-  --shadow:0 4px 12px -2px rgba(0,0,0,0.05), 0 2px 6px -1px rgba(0,0,0,0.03);
-  box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)
-}
-@media (prefers-color-scheme:dark){
-  :root:not([data-theme="light"]){
-    --bg:#0f172a;--card:#1e293b;--tx:#f8fafc;--mu:#94a3b8;--pr:#2dd4bf;--pr-hover:#14b8a6;--prt:#0f172a;
-    --bd:#334155;--wr:#f87171;--wb:#451a1a;--ok:#4ade80;--okb:#143823;--info:#60a5fa;--infob:#1e293b;
-    --shadow:0 4px 14px -2px rgba(0,0,0,0.3)
-  }
-}
-:root[data-theme="dark"]{
-  --bg:#0f172a;--card:#1e293b;--tx:#f8fafc;--mu:#94a3b8;--pr:#2dd4bf;--pr-hover:#14b8a6;--prt:#0f172a;
-  --bd:#334155;--wr:#f87171;--wb:#451a1a;--ok:#4ade80;--okb:#143823;--info:#60a5fa;--infob:#1e293b;
-  --shadow:0 4px 14px -2px rgba(0,0,0,0.3)
-}
-*{box-sizing:border-box;transition:background-color .2s,border-color .2s}
-html,body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;font-size:16px;-webkit-tap-highlight-color:transparent}
-main{padding:16px 14px 100px;max-width:640px;margin:auto}
-.brand-header{display:flex;align-items:center;justify-content:space-between;margin:0 0 16px}
-.brand{display:flex;align-items:center;gap:12px}
-.brand svg{width:44px;height:44px;border-radius:12px;filter:drop-shadow(0 2px 6px rgba(0,0,0,0.15))}
-.brand b{font-size:22px;letter-spacing:.3px;color:var(--tx)}
-.theme-toggle{background:transparent;border:1px solid var(--bd);width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--tx);margin:0}
-h1{font-size:22px;margin:4px 0 2px;font-weight:800}
-h2{font-size:16px;margin:0 0 12px;display:flex;align-items:center;gap:6px;color:var(--tx)}
-.sub{color:var(--mu);font-size:13px;margin-bottom:12px;line-height:1.4}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px;margin-bottom:14px;box-shadow:var(--shadow)}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-.row>*{flex:1;min-width:130px}
-label{display:block;font-size:13px;color:var(--mu);margin:10px 0 4px;font-weight:600}
-input,select,textarea{width:100%;padding:12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit;outline:none}
-input:focus,select:focus,textarea:focus{border-color:var(--pr);box-shadow:0 0 0 3px rgba(45,212,191,0.15)}
-button{font:inherit;border:0;border-radius:12px;padding:13px 16px;background:var(--pr);color:var(--prt);font-weight:700;width:100%;margin-top:12px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-button:active{transform:scale(0.98)}
-button.sec{background:var(--bg);color:var(--tx);border:1px solid var(--bd)}
-button.x{width:auto;margin:0;padding:6px 12px;background:transparent;color:var(--wr);border:1px solid var(--bd);font-size:13px;font-weight:500}
-.big{font-size:24px;font-weight:800;color:var(--pr)}
-.warn{background:var(--wb);color:var(--wr);border:1px solid var(--wr);border-radius:14px;padding:14px;margin-bottom:14px;font-weight:700;display:flex;align-items:flex-start;gap:10px;line-height:1.4}
-.bd{display:inline-block;font-size:11px;padding:3px 9px;border-radius:99px;font-weight:700}
-.bd.w{background:var(--wb);color:var(--wr)}
-.bd.o{background:var(--okb);color:var(--ok)}
-.bd.i{background:var(--infob);color:var(--info)}
-.li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0;border-top:1px solid var(--bd);font-size:14px}
-.li:first-of-type{border-top:0}
-.kv{display:flex;justify-content:space-between;align-items:center;padding:8px 0;font-size:14px;border-bottom:1px dashed var(--bd)}
-.kv:last-child{border-bottom:0}
-.kv b{font-weight:700}
-.bar{height:10px;background:var(--bd);border-radius:10px;overflow:hidden;margin:6px 0 12px}
-.bar i{display:block;height:100%;background:var(--pr);border-radius:10px;transition:width 0.4s ease}
-nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--bd);padding-bottom:env(safe-area-inset-bottom,0px);z-index:100;box-shadow:0 -4px 12px rgba(0,0,0,0.05)}
-nav a{flex:1;text-align:center;padding:10px 2px 6px;font-size:10px;color:var(--mu);cursor:pointer;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:2px}
-nav a span{font-size:18px;line-height:1}
-nav a.on{color:var(--pr);font-weight:800}
-.empty{color:var(--mu);font-size:14px;padding:12px 0;text-align:center}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <meta name="theme-color" content="#f6f7fb">
+  <meta name="description" content="وقتي بذكاء — مدير مهام عربي يساعدك على التخطيط والتنفيذ بوضوح.">
+  <title>وقتي بذكاء | مديرك الذكي</title>
+  <style>
+    :root{--ink:#20243a;--muted:#7f8498;--line:#ececf3;--paper:#fff;--bg:#f6f7fb;--purple:#6957d8;--purple-dark:#5342bf;--purple-soft:#f0edff;--mint:#e8f7f1;--green:#258566;--amber:#fff4dd;--red:#d85c68;--shadow:0 14px 42px rgba(38,35,75,.07);--radius:20px}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;font-size:15px;line-height:1.6}button,input,select,textarea{font:inherit}button{cursor:pointer}button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #c7beff;outline-offset:2px}[hidden]{display:none!important}.app{max-width:1380px;margin:auto;padding:27px 30px 52px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:18px;margin-bottom:23px}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:46px;height:46px;border-radius:15px;background:linear-gradient(145deg,#8170ef,#5746c7);display:grid;place-items:center;color:#fff;font-size:24px;box-shadow:0 8px 18px #6957d840}.brand h1{font-size:20px;margin:0;letter-spacing:-.4px}.brand p{font-size:12px;color:var(--muted);margin:1px 0 0}.today-label{color:var(--muted);font-size:13px}.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;align-items:start}.main-col,.side-col{display:grid;gap:18px}.welcome{background:linear-gradient(115deg,#5545bf,#7969e7);color:white;border-radius:24px;padding:25px 28px;position:relative;overflow:hidden;box-shadow:0 16px 34px #5c4bc32c}.welcome:after{content:"";position:absolute;width:270px;height:270px;border-radius:50%;border:1px solid #ffffff24;left:-76px;top:-135px;box-shadow:0 0 0 32px #ffffff08,0 0 0 68px #ffffff06}.welcome .eyebrow{font-size:12px;opacity:.82;margin-bottom:4px}.welcome h2{font-size:24px;margin:0 0 5px;letter-spacing:-.5px}.welcome p{margin:0;color:#ece9ff;font-size:14px;max-width:620px}.welcome-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px;position:relative;z-index:1}.btn{border:0;border-radius:12px;padding:9px 14px;font-weight:650;transition:.18s ease;display:inline-flex;align-items:center;justify-content:center;gap:7px}.btn:hover{transform:translateY(-1px)}.btn-light{background:#fff;color:#5848c3}.btn-ghost{background:#ffffff20;color:#fff;border:1px solid #ffffff35}.btn-primary{background:var(--purple);color:white}.btn-primary:hover{background:var(--purple-dark)}.btn-soft{background:var(--purple-soft);color:var(--purple)}.btn-danger{background:#fff0f1;color:var(--red)}.btn-small{padding:6px 9px;font-size:11px;border-radius:9px}.btn:disabled{opacity:.55;cursor:not-allowed;transform:none}.panel{background:var(--paper);border:1px solid #f0f0f5;border-radius:var(--radius);box-shadow:var(--shadow);padding:19px 21px}.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}.panel-heading h3{margin:0;font-size:16px;letter-spacing:-.2px}.muted{color:var(--muted)}.section-subtitle{font-size:10px;color:var(--muted)}.quick-row{display:flex;align-items:center;gap:9px}.quick-row input{min-width:0;flex:1;border:1px solid var(--line);border-radius:12px;padding:11px 13px;background:#fff;color:var(--ink)}.quick-help{font-size:11px;color:var(--muted);margin:8px 2px 0}.quick-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:10px}.quick-chip{border:1px solid var(--line);border-radius:20px;padding:5px 9px;background:#fff;color:#626579;font-size:10px}.quick-chip:hover{border-color:#c6bfff;color:var(--purple)}.quick-preview{margin-top:13px;padding:13px 14px;border:1px solid #ddd8ff;background:#f9f8ff;border-radius:14px}.quick-preview strong{font-size:13px;display:block}.quick-preview p{font-size:12px;color:#5f6177;margin:5px 0 11px}.preview-actions{display:flex;gap:7px;flex-wrap:wrap}.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:11px}.stat{border:1px solid var(--line);border-radius:15px;padding:13px 14px;min-height:85px}.stat-top{display:flex;align-items:center;justify-content:space-between;color:var(--muted);font-size:11px}.stat-icon{width:28px;height:28px;border-radius:10px;display:grid;place-items:center;background:var(--purple-soft);color:var(--purple)}.stat-value{font-size:23px;font-weight:750;line-height:1.2;margin-top:6px}.stat-note{font-size:10px;color:var(--muted)}.load-wrap{margin-top:15px;border-top:1px solid var(--line);padding-top:13px}.load-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12px}.load-heading strong{font-size:12px}.load-bar{height:8px;background:#efedf5;border-radius:9px;overflow:hidden;margin-top:8px}.load-bar div{height:100%;width:0;background:linear-gradient(90deg,#8777ee,#5a48ca);border-radius:9px;transition:width .25s}.load-bar.over div{background:linear-gradient(90deg,#e1a138,#d95b67)}.load-note{font-size:10px;color:var(--muted);margin-top:5px}.task-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.search{min-width:150px;max-width:250px;flex:1;border:1px solid var(--line);border-radius:10px;background:#fff;padding:8px 10px;color:var(--ink)}.select{border:1px solid var(--line);border-radius:10px;background:#fff;padding:8px 10px;color:var(--ink)}.task-list{display:grid;gap:9px}.task{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:11px;align-items:start;padding:13px 12px;border:1px solid var(--line);border-radius:15px;transition:.18s}.task:hover{border-color:#d9d3ff;box-shadow:0 6px 16px #4939a20b}.task.completed{opacity:.75}.check{appearance:none;margin:3px 0 0;width:19px;height:19px;border:1.7px solid #c9cad7;border-radius:7px;cursor:pointer;position:relative;flex:none}.check:checked{background:var(--purple);border-color:var(--purple)}.check:checked:after{content:"✓";position:absolute;color:white;font-size:13px;font-weight:bold;left:3px;top:-2px}.task-title{font-weight:650;font-size:14px;word-break:break-word}.task.completed .task-title{text-decoration:line-through;color:#9b9cac}.task-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-top:6px;color:var(--muted);font-size:10px}.badge{display:inline-flex;align-items:center;gap:4px;border-radius:20px;padding:3px 8px;font-size:10px;font-weight:650}.badge-high{color:#bc4f5c;background:#fff0f1}.badge-medium{color:#aa7414;background:#fff5df}.badge-low{color:#52708f;background:#eef5fb}.badge-overdue{color:#b94653;background:#fff0f1}.badge-inbox{color:#5c6480;background:#f1f2f8}.task-actions{display:flex;gap:2px;align-items:center}.icon-btn{border:0;background:transparent;color:#999bab;padding:5px 6px;border-radius:8px;font-size:14px}.icon-btn:hover{background:#f4f3fa;color:var(--purple)}.empty{text-align:center;padding:31px 14px;color:var(--muted)}.empty-icon{font-size:29px;margin-bottom:4px}.empty strong{display:block;color:var(--ink);font-size:14px}.empty p{font-size:11px;margin:5px 0 0}.day-plan{display:grid;gap:10px}.plan-item{display:grid;grid-template-columns:50px 12px minmax(0,1fr);gap:9px;align-items:start;font-size:11px}.plan-time{font-weight:700;color:#5d5f72;padding-top:2px}.plan-dot{width:9px;height:9px;border-radius:50%;background:var(--purple);margin-top:5px;position:relative}.plan-item:not(:last-child) .plan-dot:after{content:"";position:absolute;top:10px;right:3px;width:2px;height:34px;background:#e4e0fb}.plan-description{border:1px solid var(--line);border-radius:11px;padding:8px 10px}.plan-description b{display:block;font-size:11px}.plan-description span{font-size:10px;color:var(--muted)}.tip{background:#f4f1ff;border-radius:13px;padding:12px 13px;font-size:11px;color:#5b4bbb;display:flex;gap:9px;align-items:flex-start}.focus-card{background:#f9f8ff;border:1px solid #eeebff;border-radius:15px;padding:15px;text-align:center}.focus-time{font-size:34px;line-height:1.2;font-weight:750;letter-spacing:1px;color:var(--purple);font-variant-numeric:tabular-nums}.focus-card p{font-size:10px;color:var(--muted);margin:6px 0 10px}.focus-controls{display:flex;justify-content:center;gap:7px}.week-progress{margin-top:13px}.progress-heading{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-bottom:6px}.progress-bar{height:7px;background:#eeedf4;border-radius:9px;overflow:hidden}.progress-bar div{height:100%;width:0;background:linear-gradient(90deg,#8777ee,#5a48ca);border-radius:9px;transition:width .3s}.suggestion{background:linear-gradient(135deg,#f8f6ff,#f4f9ff);border:1px solid #e9e5ff;border-radius:15px;padding:14px}.suggestion-label{font-size:10px;color:#6f5ed0;font-weight:700}.suggestion h4{font-size:14px;margin:5px 0}.suggestion p{font-size:11px;color:#666a7d;margin:0 0 10px}.suggest-actions{display:flex;gap:7px;flex-wrap:wrap}.backup-actions{display:flex;gap:8px;flex-wrap:wrap}.footer{text-align:center;color:#a1a2ae;font-size:10px;margin-top:23px}.undo-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#292641;color:#fff;border-radius:12px;padding:9px 12px;font-size:12px;margin-bottom:10px}.toast{position:fixed;bottom:22px;right:50%;transform:translate(50%,20px);background:#27243a;color:#fff;padding:10px 16px;border-radius:12px;box-shadow:var(--shadow);font-size:12px;opacity:0;pointer-events:none;transition:.22s;z-index:20}.toast.show{opacity:1;transform:translate(50%,0)}.modal-backdrop{position:fixed;inset:0;background:#19172b72;display:none;align-items:center;justify-content:center;padding:17px;z-index:10}.modal-backdrop.open{display:flex}.modal{width:min(530px,100%);background:#fff;border-radius:21px;padding:22px;box-shadow:0 20px 80px #11112235;max-height:90vh;overflow:auto}.modal-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}.modal-header h3{margin:0;font-size:17px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:11px}.field{display:grid;gap:5px}.field.full{grid-column:1/-1}.field label{font-size:11px;font-weight:650;color:#626579}.field input,.field select,.field textarea{width:100%;border:1px solid var(--line);border-radius:10px;padding:9px 10px;background:#fff;color:var(--ink)}.field textarea{resize:vertical;min-height:70px}.modal-actions{display:flex;justify-content:flex-start;gap:8px;margin-top:16px}
+    @media(max-width:940px){.layout{grid-template-columns:minmax(0,1fr) 290px;gap:16px}.app{padding:21px 18px 38px}.panel{padding:17px}}
+    @media(max-width:720px){.layout{grid-template-columns:1fr}.side-col{grid-template-columns:1fr 1fr;align-items:start}.side-col .panel:last-child{grid-column:1/-1}.topbar{margin-bottom:17px}.today-label{display:none}.welcome{padding:22px 20px}.welcome h2{font-size:21px}}
+    @media(max-width:500px){.app{padding:15px 12px 30px}.brand h1{font-size:18px}.brand p{font-size:10px}.welcome{border-radius:19px}.welcome-actions .btn{padding:8px 10px;font-size:11px}.stats{gap:7px}.stat{padding:10px 8px;min-height:79px}.stat-value{font-size:20px}.stat-top{font-size:9px}.stat-icon{width:24px;height:24px}.panel{padding:15px 13px;border-radius:17px}.side-col{grid-template-columns:1fr}.side-col .panel:last-child{grid-column:auto}.quick-row{align-items:stretch}.quick-row .btn{padding:8px 10px;font-size:11px}.task-tools{width:100%}.search{max-width:none;min-width:120px}.task{gap:8px;padding:11px 9px}.task-actions .icon-btn{padding:4px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}.panel-heading{align-items:flex-start}.task-actions{flex-direction:column}}
+    @media(prefers-reduced-motion:reduce){*,*:before,*:after{scroll-behavior:auto!important;transition:none!important}}
+  </style>
 </head>
 <body>
-<main id="app"></main>
-<nav id="nav"></nav>
-
-<script>
-var KEY = 'monzer_app_v16';
-var S = {
-  email: '',
-  salary: 0,
-  basicSalary: 0,
-  profitMonths: 0,
-  theme: 'auto',
-  att: {},
-  leaves: [],
-  ot: [],
-  work: [],
-  shifts: [],
-  ramadanAtt: [],
-  ramadanOt: [],
-  shiftRates: { mid: 0, night: 0 },
-  ramadanOtRate: 0,
-  customHourlyRate: 0,
-  fixedOtPay: 0,
-  taxBracketChoice: 'auto',
-  quota: { annual: 30, casual: 7, sick: 10 },
-  manualRepEarned: 0,
-  manualRepDeducted: 0
-};
-
-try {
-  var saved = localStorage.getItem(KEY);
-  if (saved) S = Object.assign(S, JSON.parse(saved));
-  if (!S.shifts) S.shifts = [];
-  if (!S.ramadanAtt) S.ramadanAtt = [];
-  if (!S.ramadanOt) S.ramadanOt = [];
-  if (!S.shiftRates) S.shiftRates = { mid: 0, night: 0 };
-} catch(e) {}
-
-function save() {
-  try { localStorage.setItem(KEY, JSON.stringify(S)); } catch(e) {}
-}
-
-var p2 = function(n){ return String(n).padStart(2,'0'); };
-var ds = function(d){ return d.getFullYear()+'-'+p2(d.getMonth()+1)+'-'+p2(d.getDate()); };
-var ts = function(d){ return p2(d.getHours())+':'+p2(d.getMinutes()); };
-var mins = function(t){ if(!t) return 0; var a=t.split(':'); return +a[0]*60 + +a[1]; };
-var V = function(id){ var e=document.getElementById(id); return e?e.value:''; };
-var NAMES = { annual:'سنوية', casual:'عارضة', sick:'مرضية', replacement:'بدل' };
-var IN_MAX = '07:50', OUT_MIN = '15:50';
-
-var TABS = [
-  ['today', '🕗', 'الحضور'],
-  ['leave', '🏖️', 'الإجازات'],
-  ['work', '⏱️', 'الإضافي والسهر'],
-  ['weekends', '📅', 'أيام البدل'],
-  ['shift', '🔄', 'الورديات'],
-  ['rep', '📊', 'التقرير'],
-  ['settings', '⚙️', 'الإعدادات']
-];
-
-var tab = 'today';
-
-function Q(k){ return S.quota && S.quota[k] !== undefined ? +S.quota[k] : {annual:30, casual:7, sick:10, replacement:0}[k]; }
-
-function qTotal(y, q){
-  return S.leaves.filter(function(l){
-    return l.type !== 'replacement' && +l.date.slice(0,4) === y && Math.floor((+l.date.slice(5,7)-1)/3) === q;
-  }).reduce(function(a,l){ return a + l.days; }, 0);
-}
-
-function mTotal(ym, t){
-  return S.leaves.filter(function(l){
-    return l.date.slice(0,7) === ym && (!t || l.type === t);
-  }).reduce(function(a,l){ return a + l.days; }, 0);
-}
-
-function used(y, t){
-  return S.leaves.filter(function(l){
-    return +l.date.slice(0,4) === y && l.type === t;
-  }).reduce(function(a,l){ return a + l.days; }, 0);
-}
-
-function totalReplacementEarned(){ return S.work.filter(function(w){ return w.kind === 'weekend'; }).length; }
-function replacementBalance(){
-  var earned = totalReplacementEarned() + (S.manualRepEarned || 0);
-  var taken = S.leaves.filter(function(l){ return l.type === 'replacement'; }).reduce(function(a,l){ return a + l.days; }, 0) + (S.manualRepDeducted || 0);
-  return Math.max(0, earned - taken);
-}
-
-function qLabel(q){ return 'الربع '+(q+1)+' ('+['يناير–مارس','أبريل–يونيو','يوليو–سبتمبر','أكتوبر–ديسمبر'][q]+')'; }
-function hourlyRate(){ return S.customHourlyRate > 0 ? S.customHourlyRate : ((+S.salary || 0) / 240); }
-function dailyRate(){ return (+S.salary || 0) / 30; }
-
-function otHours(o){
-  var h = (mins(o.to) - mins(o.from)) / 60;
-  return Math.max(0, Math.round(h * 100) / 100);
-}
-
-function otPay(o){
-  if (o.customPay > 0) return o.customPay;
-  if (S.fixedOtPay > 0) return S.fixedOtPay;
-  var hrs = otHours(o);
-  var hr = hourlyRate();
-  return hrs * hr;
-}
-
-function money(n){ return Math.round(n || 0).toLocaleString('ar-EG') + ' ج.م'; }
-
-function banner(){
-  var n = new Date(), y = n.getFullYear(), q = Math.floor(n.getMonth()/3), t = qTotal(y, q);
-  if (t > 9) {
-    return '<div class="warn">⚠️ <span><b>تنبيه هام (الربع سنوي):</b> إجمالي الإجازات في '+qLabel(q)+' هو <b>'+t+' أيام</b> (يزيد عن 9 أيام). الإجازات البدل غير محسوبة.</span></div>';
-  }
-  return '';
-}
-
-function dayName(d){
-  return new Date(d+'T12:00:00').toLocaleDateString('ar-EG', { weekday:'long', day:'numeric', month:'long' });
-}
-
-function vToday(){
-  var n = new Date(), d = ds(n), r = S.att[d] || {};
-  var late = r.in && mins(r.in) > mins(IN_MAX);
-  var early = r.out && mins(r.out) < mins(OUT_MIN);
-  
-  var h = '<h1>Monzer App - تسجيل الحضور والوقت</h1><div class="sub">'+n.toLocaleDateString('ar-EG',{weekday:'long',day:'numeric',month:'long',year:'numeric'})+'</div>'+banner();
-  
-  h += '<div class="card">';
-  h += '<h2>⏱️ المواعيد اليومية الرسمية</h2>';
-  h += '<div class="kv"><span>تسجيل الحضور</span><b class="big">'+(r.in || '--:--')+(r.in?' <span class="bd '+(late?'w':'o')+'">'+(late?'متأخر':'في الموعد')+'</span>':'')+'</b></div>';
-  h += '<div class="kv"><span>تسجيل الانصراف</span><b class="big">'+(r.out || '--:--')+(r.out?' <span class="bd '+(early?'w':'o')+'">'+(early?'قبل الموعد':'تمام')+'</span>':'')+'</b></div>';
-  h += '<div class="sub" style="margin-top:8px">مواعيد الدوام: الحضور حتى <b>7:50 ص</b>، والانصراف من <b>3:50 م</b></div>';
-  
-  h += '<div class="row" style="margin-top:10px">';
-  h += '<button data-a="in">🟢 تسجيل حضور الآن</button>';
-  h += '<button data-a="out" class="sec">🔴 تسجيل انصراف الآن</button>';
-  h += '</div></div>';
-
-  h += '<div class="card"><h2>✏️ إدخال / تعديل يدوي (حالة النسيان)</h2>';
-  h += '<label>التاريخ</label><input type="date" id="md" value="'+d+'">';
-  h += '<div class="row"><div><label>وقت الحضور</label><input type="time" id="mi" value="'+(r.in||'07:50')+'"></div><div><label>وقت الانصراف</label><input type="time" id="mo" value="'+(r.out||'15:50')+'"></div></div>';
-  h += '<button data-a="man" class="sec">حفظ التعديل اليدوي</button></div>';
-
-  var ks = Object.keys(S.att).sort().reverse().slice(0, 10);
-  h += '<div class="card"><h2>📅 سجل الحضور الحديث (مع خيار الحذف)</h2>'+(ks.length ? ks.map(function(k){
-    var a = S.att[k];
-    var isL = a.in && mins(a.in) > mins(IN_MAX);
-    return '<div class="li"><span><b>'+dayName(k)+'</b><br><small style="color:var(--mu)">حضور: '+(a.in||'--')+' | انصراف: '+(a.out||'--')+(isL ? ' <span class="bd w">تأخير</span>':'')+'</small></span><button class="x" data-a="delatt" data-k="'+k+'">🗑️ حذف</button></div>';
-  }).join('') : '<div class="empty">لا توجد تسجيلات أسبوعية بعد</div>') + '</div>';
-
-  return h;
-}
-
-function leaveDays(a, b, incl){
-  var out = [], c = new Date(a+'T12:00:00'), e = new Date(b+'T12:00:00');
-  while(c <= e && out.length < 365){
-    var g = c.getDay();
-    if(incl || (g !== 5 && g !== 6)) out.push(ds(c));
-    c.setDate(c.getDate()+1);
-  }
-  return out;
-}
-
-function vLeave(){
-  var n = new Date(), d = ds(n), y = n.getFullYear(), q = Math.floor(n.getMonth()/3), t = qTotal(y, q);
-  var repRem = replacementBalance();
-  var repEarned = totalReplacementEarned();
-  var repTaken = S.leaves.filter(function(l){ return l.type === 'replacement'; }).reduce(function(a,l){ return a + l.days; }, 0);
-
-  var h = '<h1>نظام ورصيد الإجازات (Monzer App)</h1><div class="sub">متابعة الأرصدة السنوية وإجازات البدل والخصم الربع سنوي ('+y+')</div>'+banner();
-
-  h += '<div class="card"><h2>📊 أرصدة الإجازات المتبقية</h2>';
-  ['annual','casual','sick'].forEach(function(k){
-    var u = used(y, k), qt = Q(k), rem = qt - u;
-    h += '<div class="kv"><span>إجازة '+NAMES[k]+'</span><b style="'+(rem<0?'color:var(--wr)':'')+'">المتبقي '+rem+' من أصل '+qt+' يوم</b></div>';
-    h += '<div class="bar"><i style="width:'+(qt>0?Math.min(100, Math.max(0, u/qt*100)):0)+'%"></i></div>';
-  });
-
-  h += '<div class="kv" style="margin-top:10px;background:var(--bg);padding:10px;border-radius:10px"><span>🎁 رصيد إجازات البدل (تراكمي تلقائي)</span><b class="big" style="font-size:18px">'+repRem+' يوم متبقي <small style="font-size:12px;font-weight:normal">(مكتسب '+repEarned+' - مأخوذ '+repTaken+')</small></b></div>';
-
-  h += '<div class="card" style="border:1px dashed var(--pr);"><h2>✏️ تعديل وضبط رصيد إجازات البدل يدوياً</h2>';
-  h += '<div class="row"><div><label>إضافة/تعديل أيام بدل مكتسبة (+)</label><input type="number" step="0.5" id="rep_m_earned" value="'+(S.manualRepEarned||0)+'" placeholder="مثال: 2"></div>';
-  h += '<div><label>تعديل/تسوية أيام بدل مخصومة (-)</label><input type="number" step="0.5" id="rep_m_deducted" value="'+(S.manualRepDeducted||0)+'" placeholder="مثال: 1"></div></div>';
-  h += '<button data-a="save_rep_manual" class="sec" style="margin-top:10px">حفظ تعديلات رصيد البدل</button></div>';
-
-  h += '<div class="kv" style="margin-top:10px"><span>مجموع الإجازات المستهلكة في '+qLabel(q)+'</span><b style="'+(t>9?'color:var(--wr)':'')+'">'+t+' أيام</b></div>';
-  h += '<div class="card"><h2>📝 تسجيل طلب إجازة جديد</h2>';
-  h += '<label>نوع الإجازة</label><select id="lt">';
-  h += '<option value="annual">سنوية (30 يوم)</option>';
-  h += '<option value="casual">عارضة (7 أيام)</option>';
-  h += '<option value="sick">مرضية (10 أيام)</option>';
-  h += '<option value="replacement">إجازة بدل (تخصم من رصيد أيام البدل: '+repRem+' يوم متاح)</option>';
-  h += '</select>';
-
-  h += '<label>مدة الإجازة</label><select id="l_dur">';
-  h += '<option value="1">يوم كامل (أو عدة أيام)</option>';
-  h += '<option value="0.5">نصف يوم (0.5 يوم)</option>';
-  h += '</select>';
-
-  h += '<div class="row"><div><label>من تاريخ</label><input type="date" id="ld" value="'+d+'"></div>';
-  h += '<div id="le_wrap"><div><label>إلى تاريخ</label><input type="date" id="le" value="'+d+'"></div></div></div>';
-
-  h += '<label style="display:flex;gap:8px;align-items:center;margin-top:10px;cursor:pointer"><input type="checkbox" id="lw" style="width:auto"> احتساب الجمعة والسبت ضمن أيام الإجازة</label>';
-  h += '<button data-a="leave">حفظ وتسجيل الإجازة</button><div id="lm" style="color:var(--wr);font-size:13px;margin-top:6px"></div></div>';
-
-  var g = {};
-  S.leaves.forEach(function(l){
-    var k = l.gid || l.id;
-    (g[k] = g[k] || {k:k, type:l.type, ds:[], n:0}).ds.push(l.date);
-    g[k].n += l.days;
-  });
-  var ls = Object.keys(g).map(function(k){ return g[k]; }).sort(function(a,b){ return a.ds[0] < b.ds[0] ? 1 : -1; }).slice(0, 15);
-
-  h += '<div class="card"><h2>📜 سجل الإجازات المسجلة (مع خيار الحذف)</h2>'+(ls.length ? ls.map(function(o){
-    o.ds.sort();
-    var f = o.ds[0], e = o.ds[o.ds.length-1];
-    return '<div class="li"><span><b>'+(f===e ? dayName(f) : 'من '+dayName(f)+' إلى '+dayName(e))+'</b><br><small style="color:var(--mu)">نوع: '+NAMES[o.type]+' • المدة: '+o.n+' يوم</small></span><div style="display:flex;gap:6px;"><button class="x" style="color:var(--pr);border-color:var(--pr);" data-a="edit_leave_date" data-i="'+o.k+'">✏️ تعديل التاريخ</button><button class="x" data-a="dell" data-i="'+o.k+'">🗑️ حذف</button></div></div>';
-  }).join('') : '<div class="empty">لا يوجد إجازات مسجلة حالياً</div>') + '</div>';
-
-  return h;
-}
-
-function vWeekends(){
-  var h = '<h1>سجل أيام الجمعة والسبت المستحقة للبدل</h1><div class="sub">Monzer App - تتبع كافة أيام الراحات الأسبوعية المكتسبة</div>';
-  var ws = S.work.filter(function(w){ return w.kind === 'weekend'; }).sort(function(a,b){ return b.date.localeCompare(a.date); });
-
-  var grouped = {};
-  ws.forEach(function(w){
-    var ym = w.date.slice(0,7);
-    grouped[ym] = grouped[ym] || [];
-    grouped[ym].push(w);
-  });
-
-  var months = Object.keys(grouped).sort().reverse();
-
-  h += '<div class="card"><h2>🎁 إجمالي أيام البدل المكتسبة</h2>';
-  h += '<div class="kv"><span>إجمالي الأيام المكتسبة (الجمعة والسبت)</span><b class="big" style="color:var(--ok)">' + totalReplacementEarned() + ' يوم</b></div>';
-  h += '</div>';
-
-  if(months.length === 0){
-    h += '<div class="card"><div class="empty">لا توجد أيام جمعة أو سبت مسجلة للعمل حتى الآن</div></div>';
-  } else {
-    months.forEach(function(ym){
-      var daysList = grouped[ym];
-      h += '<div class="card"><h2>📅 شهر ' + ym + ' (الإجمالي: ' + daysList.length + ' يوم)</h2>';
-      daysList.forEach(function(w){
-        h += '<div class="li"><span><b>' + dayName(w.date) + '</b><br><small style="color:var(--mu)">التاريخ: ' + w.date + ' • القيمة المالية: ' + money(w.customPay || dailyRate()) + '</small></span><button class="x" data-a="delw" data-i="' + w.id + '">🗑️ حذف</button></div>';
-      });
-      h += '</div>';
-    });
-  }
-
-  return h;
-}
-
-function vWork(){
-  var n = new Date(), d = ds(n), ym = d.slice(0,7), dl = dailyRate();
-  var os = S.ot.filter(function(x){ return x.date.slice(0,7) === ym; });
-  var ws = S.work.filter(function(w){ return w.date.slice(0,7) === ym && w.kind === 'weekend'; });
-  var hs = S.work.filter(function(w){ return w.date.slice(0,7) === ym && w.kind === 'holiday'; });
-  
-  var oh = os.reduce(function(a,o){ return a + otHours(o); }, 0);
-  var op = os.reduce(function(a,o){ return a + otPay(o); }, 0);
-  var wp = ws.reduce(function(a,w){ return a + (w.customPay > 0 ? w.customPay : dl); }, 0);
-  var hp = hs.reduce(function(a,w){ return a + (w.customPay > 0 ? w.customPay : (dl * 2)); }, 0);
-
-  var h = '<h1>ساعات السهر والأعياد والراحات</h1><div class="sub">Monzer App - احتساب دقيق للساعات الإضافية لشهر '+ym+'</div>';
-
-  h += '<div class="card"><h2>⚙️ تخصيص أجر السهر الإضافي (بالساعة أو بقيمة يومية ثابتة)</h2>';
-  h += '<div class="row">';
-  h += '<div><label>سعر الساعة الإضافية (جنيه)</label><input type="number" id="cust_hr" value="'+(S.customHourlyRate||'')+'" placeholder="حساب تلقائي"></div>';
-  h += '<div><label>أو قيمة السهر الثابتة لكل يوم (جنيه)</label><input type="number" id="fix_ot" value="'+(S.fixedOtPay||'')+'" placeholder="مثال: 250 جنيه"></div>';
-  h += '</div>';
-  h += '<button data-a="save_cust_hr">حفظ إعدادات أجر السهر</button>';
-  h += '<div class="sub" style="margin-top:6px">'+(S.fixedOtPay > 0 ? 'القيمة الثابتة المعتمدة ليوم السهر: <b style="color:var(--ok)">'+money(S.fixedOtPay)+'</b> (تطبق تلقائياً على كل يوم سهر دون حاجة لإعادة إدخالها)' : 'السعر المعتمد للساعة: <b>'+money(hourlyRate())+'</b>')+'</div></div>';
-
-  h += '<div class="card"><h2>🌙 أولاً: تسجيل ساعات السهر والعمل الإضافي</h2>';
-  h += '<div class="sub">يتم احتساب القيمة تلقائياً حسب القيمة الثابتة المحفوظة أو بسعر الساعة، مع إمكانية تعديل يوم محدد إن أردت.</div>';
-  h += '<label>تاريخ يوم السهر</label><input type="date" id="od" value="'+d+'">';
-  h += '<div class="row"><div><label>من الساعة</label><input type="time" id="of" value="16:00"></div><div><label>إلى الساعة</label><input type="time" id="ot" value="19:00"></div></div>';
-  h += '<label>تغيير قيمة هذا اليوم فقط (اختياري - اتركها فارغة لاستخدام القيمة الثابتة: '+(S.fixedOtPay > 0 ? money(S.fixedOtPay) : money(hourlyRate() * 3))+')</label><input type="number" id="op_manual" placeholder="اتركها فارغة لتطبيق السعر الثابت">';
-  h += '<button data-a="ot">تسجيل يوم السهر بضغطة واحدة</button>';
-  h += '<div class="kv" style="margin-top:12px"><span>إجمالي إضافي الشهر</span><b>'+os.length+' أيام ('+oh+' ساعة) = '+money(op)+'</b></div>';
-  
-  if(os.length){
-    h += '<div style="margin-top:10px">';
-    os.forEach(function(o){
-      var p = otPay(o);
-      h += '<div class="li"><span><b>'+dayName(o.date)+'</b><br><small style="color:var(--mu)">من '+o.from+' إلى '+o.to+' ('+otHours(o)+' ساعة) • المبلغ: '+money(p)+(o.customPay>0?' (محدد يدوياً)':'')+'</small></span><button class="x" data-a="delo" data-i="'+o.id+'">🗑️ حذف</button></div>';
-    });
-    h += '</div>';
-  }
-  h += '</div>';
-
-  h += '<div class="card"><h2>📅 ثانياً: تسجيل العمل أيام الراحات (الجمعة والسبت)</h2>';
-  h += '<label>التاريخ</label><input type="date" id="wd2" value="'+d+'">';
-  h += '<label>القيمة المالية ليوم الجمعة/السبت (أدخل المبلغ يدوياً أو اتركها للفرض)</label><input type="number" id="wp_manual" placeholder="مثال: 350 جنيه">';
-  h += '<button data-a="wkw">تسجيل عمل جمعة / سبت</button>';
-  h += '<div class="kv" style="margin-top:12px"><span>إجمالي الجمعة والسبت هذا الشهر</span><b>'+ws.length+' أيام = '+money(wp)+' + '+ws.length+' يوم بدل</b></div>';
-  
-  if(ws.length){
-    h += '<div style="margin-top:10px">';
-    ws.forEach(function(w){
-      h += '<div class="li"><span><b>'+dayName(w.date)+'</b><br><small style="color:var(--mu)">عمل جمعة/سبت (+1 يوم بدل) • القيمة: '+money(w.customPay||dl)+'</small></span><button class="x" data-a="delw" data-i="'+w.id+'">🗑️ حذف</button></div>';
-    });
-    h += '</div>';
-  }
-  h += '</div>';
-
-  h += '<div class="card"><h2>🎉 ثالثاً: العمل في الأعياد والعطلات الرسمية</h2>';
-  h += '<label>التاريخ</label><input type="date" id="wd3" value="'+d+'">';
-  h += '<label>القيمة المالية لعطلة العيد (أدخل المبلغ يدوياً أو اتركها لمبلغ يومين)</label><input type="number" id="hp_manual" placeholder="مثال: 700 جنيه">';
-  h += '<button data-a="wkh">تسجيل عمل يوم عيد / عطلة رسمية</button>';
-  h += '<div class="kv" style="margin-top:12px"><span>إجمالي الأعياد هذا الشهر</span><b>'+hs.length+' أيام = '+money(hp)+'</b></div>';
-  
-  if(hs.length){
-    h += '<div style="margin-top:10px">';
-    hs.forEach(function(w){
-      h += '<div class="li"><span><b>'+dayName(w.date)+'</b><br><small style="color:var(--mu)">عمل عيد • القيمة: '+money(w.customPay||(dl*2))+'</small></span><button class="x" data-a="delw" data-i="'+w.id+'">🗑️ حذف</button></div>';
-    });
-    h += '</div>';
-  }
-  h += '</div>';
-
-  return h;
-}
-
-function vShift(){
-  var n = new Date(), d = ds(n), ym = d.slice(0,7);
-  var midShifts = S.shifts.filter(function(s){ return s.date.slice(0,7) === ym && s.type === 'mid'; });
-  var nightShifts = S.shifts.filter(function(s){ return s.date.slice(0,7) === ym && s.type === 'night'; });
-  
-  var ramadanAtts = S.ramadanAtt.filter(function(r){ return r.date.slice(0,7) === ym; });
-  var ramadanOts = S.ramadanOt.filter(function(r){ return r.date.slice(0,7) === ym; });
-
-  var midPayTotal = midShifts.reduce(function(a,s){ return a + (s.rate || S.shiftRates.mid || 0); }, 0);
-  var nightPayTotal = nightShifts.reduce(function(a,s){ return a + (s.rate || S.shiftRates.night || 0); }, 0);
-  
-  var ramadanOtTotal = ramadanOts.reduce(function(a,r){ return a + (r.otRate || S.ramadanOtRate || 0); }, 0);
-
-  var h = '<h1>نظام الورديات وعمل شهر رمضان (بدون أجر إضافي للدوام، وسهر مستقل)</h1><div class="sub">Monzer App - دوام رمضان يوم عمل عادي، والمقابل المادي للسهر فقط</div>';
-
-  h += '<div class="card"><h2>⚙️ أجور الورديات وسهر رمضان الافتراضية</h2>';
-  h += '<div class="row">';
-  h += '<div><label>أجر وردية الوسط (جنيه)</label><input type="number" id="sr_mid" value="'+(S.shiftRates.mid||'')+'" placeholder="مثال: 150"></div>';
-  h += '<div><label>أجر الوردية الليلية (جنيه)</label><input type="number" id="sr_night" value="'+(S.shiftRates.night||'')+'" placeholder="مثال: 200"></div>';
-  h += '</div>';
-  h += '<div class="row" style="margin-top:10px">';
-  h += '<div><label>أجر سهر رمضان (2 م - 7 م) (جنيه)</label><input type="number" id="sr_rot" value="'+(S.ramadanOtRate||'')+'" placeholder="مثال: 150"></div>';
-  h += '</div>';
-  h += '<button data-a="save_shift_rates" class="sec">حفظ الأجور الافتراضية</button></div>';
-
-  h += '<div class="card"><h2>🌆 1. الوردية الوسطى (3:30 م - 11:30 م)</h2>';
-  h += '<label>التاريخ</label><input type="date" id="sd_mid" value="'+d+'">';
-  h += '<div class="row"><div><label>الحضور</label><input type="time" id="si_mid" value="15:30"></div><div><label>الانصراف</label><input type="time" id="so_mid" value="23:30"></div></div>';
-  h += '<label>أجر هذه الوردية اليومي</label><input type="number" id="sp_mid" value="'+(S.shiftRates.mid||'')+'" placeholder="أدخل الأجر اليومي">';
-  h += '<button data-a="add_shift_mid">تسجيل وردية وسط</button>';
-  h += '<div class="kv" style="margin-top:10px"><span>إجمالي وردية الوسط هذا الشهر</span><b>'+midShifts.length+' أيام = '+money(midPayTotal)+'</b></div>';
-  
-  if(midShifts.length){
-    h += '<div style="margin-top:8px">';
-    midShifts.forEach(function(s){
-      h += '<div class="li"><span><b>'+dayName(s.date)+'</b><br><small style="color:var(--mu)">حضور: '+s.in+' | انصراف: '+s.out+' • الأجر: '+money(s.rate)+'</small></span><button class="x" data-a="del_shift" data-i="'+s.id+'">🗑️ حذف</button></div>';
-    });
-    h += '</div>';
-  }
-  h += '</div>';
-
-  h += '<div class="card"><h2>🌃 2. الوردية الليلية (11:30 م - 7:30 ص)</h2>';
-  h += '<label>التاريخ</label><input type="date" id="sd_night" value="'+d+'">';
-  h += '<div class="row"><div><label>الحضور</label><input type="time" id="si_night" value="23:30"></div><div><label>الانصراف</label><input type="time" id="so_night" value="07:30"></div></div>';
-  h += '<label>أجر هذه الوردية اليومي</label><input type="number" id="sp_night" value="'+(S.shiftRates.night||'')+'" placeholder="أدخل الأجر اليومي">';
-  h += '<button data-a="add_shift_night">تسجيل وردية ليلية</button>';
-  h += '<div class="kv" style="margin-top:10px"><span>إجمالي الوردية الليلية هذا الشهر</span><b>'+nightShifts.length+' أيام = '+money(nightPayTotal)+'</b></div>';
-  
-  if(nightShifts.length){
-    h += '<div style="margin-top:8px">';
-    nightShifts.forEach(function(s){
-      h += '<div class="li"><span><b>'+dayName(s.date)+'</b><br><small style="color:var(--mu)">حضور: '+s.in+' | انصراف: '+s.out+' • الأجر: '+money(s.rate)+'</small></span><button class="x" data-a="del_shift" data-i="'+s.id+'">🗑️ حذف</button></div>';
-    });
-    h += '</div>';
-  }
-  h += '</div>';
-
-  h += '<div class="card" style="border:2px solid var(--pr)"><h2>🌙 3. دوام شهر رمضان الرسمي (7:30 ص - 2:00 م) [يوم عمل عادي بدون مقابل إضافي]</h2>';
-  h += '<div class="sub">تسجيل أيام دوام رمضان (الانصراف 2:00 ظهراً) كأيام عمل رسمية عادية مغطاة بالمرتب الأساسي والشامل.</div>';
-  h += '<label>التاريخ</label><input type="date" id="rad_d" value="'+d+'">';
-  h += '<div class="row"><div><label>وقت الحضور</label><input type="time" id="rad_i" value="07:30"></div><div><label>وقت الانصراف</label><input type="time" id="rad_o" value="14:00"></div></div>';
-  h += '<button data-a="add_ramadan_att">تسجيل دوام رمضان (يوم عادي)</button>';
-  h += '<div class="kv" style="margin-top:10px"><span>إجمالي أيام دوام رمضان هذا الشهر</span><b style="color:var(--pr)">'+ramadanAtts.length+' يوم عمل عادي</b></div>';
-  
-  if(ramadanAtts.length){
-    h += '<div style="margin-top:8px">';
-    ramadanAtts.forEach(function(r){
-      h += '<div class="li"><span><b>'+dayName(r.date)+'</b><br><small style="color:var(--mu)">دوام رمضان الرسمي: '+r.in+'←'+r.out+' (يوم عمل عادي)</small></span><button class="x" data-a="del_ramadan_att" data-i="'+r.id+'">🗑️ حذف</button></div>';
-    });
-    h += '</div>';
-  }
-  h += '</div>';
-
-  h += '<div class="card" style="border:2px dashed var(--pr)"><h2>✨ 4. سهر رمضان الإضافي (2:00 م - 7:00 م) [له مقابل مادي]</h2>';
-  h += '<div class="sub">سجل هنا أيام السهر الإضافية بعد الساعة 2 ظهراً وحتى 7 مساءً في شهر رمضان (لها أجر مستقل).</div>';
-  h += '<label>التاريخ</label><input type="date" id="rot_d" value="'+d+'">';
-  h += '<div class="row"><div><label>بداية السهر</label><input type="time" id="rot_f" value="14:00"></div><div><label>نهاية السهر</label><input type="time" id="rot_t" value="19:00"></div></div>';
-  h += '<label>قيمة السهر لهذا اليوم (جنيه)</label><input type="number" id="rot_p" value="'+(S.ramadanOtRate||'')+'" placeholder="أدخل مبلغ السهر">';
-  h += '<button data-a="add_ramadan_ot" class="sec">تسجيل سهر رمضان (بمقابل مادي)</button>';
-  h += '<div class="kv" style="margin-top:10px"><span>إجمالي سهر رمضان هذا الشهر</span><b>'+ramadanOts.length+' أيام = '+money(ramadanOtTotal)+'</b></div>';
-  
-  if(ramadanOts.length){
-    h += '<div style="margin-top:8px">';
-    ramadanOts.forEach(function(r){
-      h += '<div class="li"><span><b>'+dayName(r.date)+'</b><br><small style="color:var(--mu)">سهر رمضان: '+r.from+'←'+r.to+' • المقابل: '+money(r.otRate)+'</small></span><button class="x" data-a="del_ramadan_ot" data-i="'+r.id+'">🗑️ حذف</button></div>';
-    });
-    h += '</div>';
-  }
-  h += '</div>';
-
-  return h;
-}
-
-function vRep(){
-  var ym = S._ym || ds(new Date()).slice(0,7);
-  var y = +ym.slice(0,4), q = Math.floor((+ym.slice(5,7)-1)/3);
-  
-  var attDays = Object.keys(S.att).filter(function(k){ return k.slice(0,7) === ym; });
-  var lates = attDays.filter(function(k){ return S.att[k].in && mins(S.att[k].in) > mins(IN_MAX); }).length;
-  var earlies = attDays.filter(function(k){ return S.att[k].out && mins(S.att[k].out) < mins(OUT_MIN); }).length;
-
-  var os = S.ot.filter(function(o){ return o.date.slice(0,7) === ym; });
-  var otHrs = os.reduce(function(a,o){ return a + otHours(o); }, 0);
-  var otMoney = os.reduce(function(a,o){ return a + otPay(o); }, 0);
-
-  var holDays = S.work.filter(function(w){ return w.date.slice(0,7) === ym && w.kind === 'holiday'; }).length;
-  var wkDays = S.work.filter(function(w){ return w.date.slice(0,7) === ym && w.kind === 'weekend'; }).length;
-
-  var holPay = holDays * 2 * dailyRate();
-  var wkPay = wkDays * 1 * dailyRate();
-
-  var midShifts = S.shifts.filter(function(s){ return s.date.slice(0,7) === ym && s.type === 'mid'; });
-  var nightShifts = S.shifts.filter(function(s){ return s.date.slice(0,7) === ym && s.type === 'night'; });
-  var ramadanAtts = S.ramadanAtt.filter(function(r){ return r.date.slice(0,7) === ym; });
-  var ramadanOts = S.ramadanOt.filter(function(r){ return r.date.slice(0,7) === ym; });
-
-  var midPayTotal = midShifts.reduce(function(a,s){ return a + (s.rate || 0); }, 0);
-  var nightPayTotal = nightShifts.reduce(function(a,s){ return a + (s.rate || 0); }, 0);
-  var ramadanOtTotal = ramadanOts.reduce(function(a,r){ return a + (r.otRate || 0); }, 0);
-
-  var totalAnnualProfit = (+S.basicSalary || 0) * (+S.profitMonths || 0);
-  var grandTotalPay = otMoney + holPay + wkPay + midPayTotal + nightPayTotal + ramadanOtTotal;
-
-  var selectedBracketPct = 0;
-  var isAutoBracket = (S.taxBracketChoice === 'auto' || !S.taxBracketChoice);
-
-  function getAutoBracketRate(annualIncome) {
-    if (annualIncome <= 40000) return 0;
-    if (annualIncome <= 55000) return 0.10;
-    if (annualIncome <= 70000) return 0.15;
-    if (annualIncome <= 200000) return 0.20;
-    if (annualIncome <= 400000) return 0.225;
-    if (annualIncome <= 1200000) return 0.25;
-    return 0.275;
-  }
-
-  function calcFullProgressiveTax(annualIncome) {
-    if (annualIncome <= 40000) return 0;
-    var taxable = annualIncome - 40000;
-    var tax = 0;
-    if (taxable > 0) { var b1 = Math.min(taxable, 15000); tax += b1 * 0.10; taxable -= b1; }
-    if (taxable > 0) { var b2 = Math.min(taxable, 15000); tax += b2 * 0.15; taxable -= b2; }
-    if (taxable > 0) { var b3 = Math.min(taxable, 130000); tax += b3 * 0.20; taxable -= b3; }
-    if (taxable > 0) { var b4 = Math.min(taxable, 200000); tax += b4 * 0.225; taxable -= b4; }
-    if (taxable > 0) { var b5 = Math.min(taxable, 800000); tax += b5 * 0.25; taxable -= b5; }
-    if (taxable > 0) { tax += taxable * 0.275; }
-    return tax;
-  }
-
-  var annualBaseSalary = (+S.salary || 0) * 12;
-  var estAnnualIncome = annualBaseSalary + totalAnnualProfit + (grandTotalPay * 12);
-
-  if (isAutoBracket) {
-    selectedBracketPct = getAutoBracketRate(estAnnualIncome);
-  } else {
-    selectedBracketPct = parseFloat(S.taxBracketChoice) / 100;
-  }
-
-  var monthlyExtraGross = grandTotalPay;
-  var monthlyExtraTaxDeduction = monthlyExtraGross * selectedBracketPct;
-  var monthlyExtraNet = monthlyExtraGross - monthlyExtraTaxDeduction;
-
-  var profitTaxDeduction = totalAnnualProfit * selectedBracketPct;
-  var profitNet = totalAnnualProfit - profitTaxDeduction;
-
-  var totalAnnualTaxEst = isAutoBracket ? calcFullProgressiveTax(estAnnualIncome) : (estAnnualIncome * selectedBracketPct);
-  var totalMonthlyTaxEst = totalAnnualTaxEst / 12;
-  var totalDailyTaxEst = totalAnnualTaxEst / 365;
-  var totalHourlyTaxEst = totalAnnualTaxEst / (240 * 12);
-
-  var netMonthlyTotalIncome = (+S.salary || 0) + monthlyExtraNet - (isAutoBracket ? (calcFullProgressiveTax(annualBaseSalary)/12) : ((+S.salary||0)*selectedBracketPct));
-
-  var qT = qTotal(y, q);
-
-  var h = '<h1>التقرير المالي - Monzer App</h1><div class="sub">كشف كامل بالمستحقات والبدلات والأرباح والضرائب</div>'+banner();
-
-  h += '<div class="card"><h2>💵 1. إدخال المرتبات والأجر الأساسي</h2>';
-  h += '<div class="row"><div><label>المرتب الشامل (جنيه)</label><input type="number" id="sal" value="'+(S.salary||'')+'" placeholder="مثال: 10000"></div>';
-  h += '<div><label>الأجر الأساسي فقط (جنيه)</label><input type="number" id="bsal" value="'+(S.basicSalary||'')+'" placeholder="مثال: 4000"></div></div>';
-  h += '<button data-a="sal">حفظ المرتبات</button>';
-  h += '<div class="kv" style="margin-top:10px"><span>قيمة اليومية (الشامل ÷ 30)</span><b>'+money(dailyRate())+'</b></div>';
-  h += '<div class="kv"><span>قيمة الساعة المعتمدة للاحتساب</span><b>'+money(hourlyRate())+'</b></div></div>';
-
-  h += '<div class="card"><h2>🎁 2. حساب الأرباح والمكافأة السنوية</h2>';
-  h += '<div class="sub">تُحسب الأرباح السنوية تلقائياً بناءً على الأجر الأساسي وبنسبة الأشهر.</div>';
-  h += '<div class="row"><div><label>نسبة الأشهر المقررة للأرباح</label><input type="number" step="0.1" id="pmonths" value="'+(S.profitMonths||'')+'" placeholder="مثال: 3.5 شهر"></div>';
-  h += '<div><button data-a="save_profit" style="margin-top:24px">حفظ الأرباح المستحقة</button></div></div>';
-  h += '<div class="kv" style="margin-top:12px;background:var(--okb);padding:12px;border-radius:10px;border:1px solid var(--ok)"><span>إجمالي الأرباح السنوية المستحقة</span><b class="big" style="color:var(--ok);font-size:20px">'+money(totalAnnualProfit)+'</b></div>';
-  h += '</div>';
-
-  h += '<div class="card" style="border: 2px solid var(--pr); border-radius: 16px; padding: 16px;">';
-  h += '<h2>⚖️ 3. اختيار الشريحة الضريبية والحساب الفوري للخصم</h2>';
-  h += '<div class="row" style="margin-bottom: 12px;"><div><label>الشريحة الضريبية المعتمدة</label><select id="tax_bracket_sel">';
-  h += '<option value="auto" '+(S.taxBracketChoice==='auto'?'selected':'')+'>تلقائي (حسب شرائح قانون الضرائب رقم 7)</option>';
-  h += '<option value="0" '+(S.taxBracketChoice==='0'?'selected':'')+'>شريحة 0% (معفى حتى 40 ألف سنوياً)</option>';
-  h += '<option value="10" '+(S.taxBracketChoice==='10'?'selected':'')+'>شريحة 10% (من 40 ألف إلى 55 ألف)</option>';
-  h += '<option value="15" '+(S.taxBracketChoice==='15'?'selected':'')+'>شريحة 15% (من 55 ألف إلى 70 ألف)</option>';
-  h += '<option value="20" '+(S.taxBracketChoice==='20'?'selected':'')+'>شريحة 20% (من 70 ألف إلى 200 ألف)</option>';
-  h += '<option value="22.5" '+(S.taxBracketChoice==='22.5'?'selected':'')+'>شريحة 22.5% (من 200 ألف إلى 400 ألف)</option>';
-  h += '<option value="25" '+(S.taxBracketChoice==='25'?'selected':'')+'>شريحة 25% (من 400 ألف إلى 1.2 مليون)</option>';
-  h += '<option value="27.5" '+(S.taxBracketChoice==='27.5'?'selected':'')+'>شريحة 27.5% (أكثر من 1.2 مليون)</option>';
-  h += '</select></div><div><button data-a="save_tax_bracket" style="margin-top:24px">اعتماد الشريحة</button></div></div>';
-
-  h += '<div class="kv" style="background:var(--infob); padding:10px; border-radius:10px; margin-bottom:10px;">';
-  h += '<span>الشريحة المطبقة حالياً على الخصم</span><b class="big" style="font-size:16px; color:var(--info);">' + (isAutoBracket ? 'احتساب تصاعدي تلقائي' : (S.taxBracketChoice + '% خصم مباشر')) + '</b></div>';
-
-  h += '<h2 style="font-size:15px; margin-top:14px; color:var(--tx);">📌 خصم الضريبة من الأرباح والمكافآت السنوية</h2>';
-  h += '<div class="kv"><span>الأرباح الإجمالية المستحقة قبل الضريبة</span><b>' + money(totalAnnualProfit) + '</b></div>';
-  h += '<div class="kv" style="color:var(--wr)"><span>الضريبة المستقطعة من الأرباح (' + (selectedBracketPct*100) + '%)</span><b style="color:var(--wr)">- ' + money(profitTaxDeduction) + '</b></div>';
-  h += '<div class="kv" style="background:var(--okb); padding:8px; border-radius:8px;"><span>صافي الأرباح السنوية التي تدخل جيبك</span><b style="color:var(--ok)">' + money(profitNet) + '</b></div>';
-
-  h += '<h2 style="font-size:15px; margin-top:14px; color:var(--tx);">🌙 خصم الضريبة من العمل الإضافي والسهر للشهر الحالي</h2>';
-  h += '<div class="kv"><span>إجمالي الإضافيات (سهر، جمعة/سبت، أعياد، ورديات، سهر رمضان)</span><b>' + money(monthlyExtraGross) + '</b></div>';
-  h += '<div class="kv" style="color:var(--wr)"><span>الخصم الضريبي المستقطع لهذا الشهر</span><b style="color:var(--wr)">- ' + money(monthlyExtraTaxDeduction) + '</b></div>';
-  h += '<div class="kv" style="background:var(--okb); padding:8px; border-radius:8px;"><span>صافي الإضافي النظري المستلم لهذا الشهر</span><b style="color:var(--ok)">' + money(monthlyExtraNet) + '</b></div>';
-
-  h += '<h2 style="font-size:15px; margin-top:14px; color:var(--tx);">⏱️ التقدير الزمني للاستقطاع وصافي الدخل</h2>';
-  h += '<div class="kv"><span>الخصم الضريبي التقديري الشهري</span><b style="color:var(--wr)">' + money(totalMonthlyTaxEst) + ' / شهر</b></div>';
-  h += '<div class="kv"><span>الخصم الضريبي اليومي</span><b>' + money(totalDailyTaxEst) + ' / يوم</b></div>';
-  h += '<div class="kv"><span>الخصم الضريبي بالساعة</span><b>' + money(totalHourlyTaxEst) + ' / ساعة</b></div>';
-  
-  h += '<div class="kv" style="margin-top:10px; background:var(--okb); padding:10px; border-radius:10px; border:1px solid var(--ok)">';
-  h += '<span>إجمالي صافي الدخل الشهري المتوقع (بعد الضريبة)</span><b class="big" style="color:var(--ok); font-size:18px">' + money(netMonthlyTotalIncome) + '</b>';
-  h += '</div></div>';
-
-  h += '<div class="card"><label><b>اختر الشهر المعروض للتقرير الشهري:</b></label><input type="month" id="rm" value="'+ym+'">';
-  
-  h += '<h2 style="margin-top:16px">📌 ملخص الحضور والانصراف</h2>';
-  h += '<div class="kv"><span>أيام الحضور الفعلية (بما فيها دوام رمضان)</span><b>'+(attDays.length + ramadanAtts.length)+' يوم</b></div>';
-  h += '<div class="kv"><span>عدد مرات التأخير (بعد 7:50 ص)</span><b style="'+(lates>0?'color:var(--wr)':'')+'">'+lates+' مرة</b></div>';
-  h += '<div class="kv"><span>الانصراف المبكر (قبل 3:50 م أو 2 م لرمضان)</span><b>'+earlies+' مرة</b></div>';
-
-  h += '<h2 style="margin-top:16px">🏖️ إحصائيات الإجازات</h2>';
-  ['annual','casual','sick'].forEach(function(k){
-    h += '<div class="kv"><span>إجازات '+NAMES[k]+'</span><b>'+mTotal(ym, k)+' يوم</b></div>';
-  });
-  h += '<div class="kv"><span>إجازات البدل المستهلكة هذا الشهر</span><b>'+mTotal(ym, 'replacement')+' يوم</b></div>';
-  h += '<div class="kv"><span>إجمالي إجازات الشهر</span><b>'+mTotal(ym)+' يوم</b></div>';
-  h += '<div class="kv"><span>إجمالي الإجازات الخاضعة لشرط '+qLabel(q)+'</span><b style="'+(qT>9?'color:var(--wr)':'')+'">'+qT+' يوم</b></div>';
-
-  h += '<h2 style="margin-top:16px">💰 إجمالي المستحقات المالية للشهر الحالي ('+ym+')</h2>';
-  h += '<div class="kv"><span>مبلغ ساعات السهر والإضافي</span><b>'+money(otMoney)+' ('+otHrs+' ساعة)</b></div>';
-  h += '<div class="kv"><span>بدل العمل في الأعياد الرسمية</span><b>'+money(holPay)+' ('+holDays+' أيام)</b></div>';
-  h += '<div class="kv"><span>بدل العمل الجمعة والسبت</span><b>'+money(wkPay)+' ('+wkDays+' أيام)</b></div>';
-  h += '<div class="kv"><span>أجر وردية الوسط</span><b>'+money(midPayTotal)+' ('+midShifts.length+' يوم)</b></div>';
-  h += '<div class="kv"><span>أجر الوردية الليلية</span><b>'+money(nightPayTotal)+' ('+nightShifts.length+' يوم)</b></div>';
-  h += '<div class="kv"><span>دوام رمضان الرسمي (يوم عمل عادي)</span><b style="color:var(--pr)">'+ramadanAtts.length+' يوم (ضمن المرتب)</b></div>';
-  h += '<div class="kv"><span>أجر سهر رمضان الإضافي</span><b>'+money(ramadanOtTotal)+' ('+ramadanOts.length+' يوم)</b></div>';
-  h += '<div class="kv" style="margin-top:8px"><span>إجمالي الإضافي المستحق لهذا الشهر</span><b class="big">'+money(grandTotalPay)+'</b></div>';
-  h += '</div>';
-
-  return h;
-}
-
-function vSettings(){
-  var h = '<h1>Monzer App - الإعدادات والمزامنة</h1><div class="sub">الحفاظ على بياناتك وإعداد التنبيهات والأرصدة</div>';
-
-  h += '<div class="card"><h2>📧 المزامنة عبر إيميل المستخدم</h2>';
-  h += '<label>البريد الإلكتروني الخاص بك</label><input type="email" id="uemail" value="'+(S.email||'')+'" placeholder="user@gmail.com">';
-  h += '<button data-a="save_email">حفظ بريد المزامنة</button></div>';
-
-  h += '<div class="card"><h2>⚙️ تعديل أرصدة الإجازات السنوية المستحقة</h2>';
-  h += '<div class="row"><div><label>السنوية</label><input type="number" id="qa" value="'+Q('annual')+'"></div><div><label>العارضة</label><input type="number" id="qc" value="'+Q('casual')+'"></div><div><label>المرضية</label><input type="number" id="qs" value="'+Q('sick')+'"></div></div>';
-  h += '<button data-a="quota" class="sec">حفظ الأرصدة الجديدة</button></div>';
-
-  h += '<div class="card"><h2>🔔 التذكيرات والتنبيهات المباشرة</h2>';
-  h += '<button data-a="req_notify">تفعيل الإشعارات اليومية</button>';
-  h += '<button data-a="download_ics" class="sec" style="margin-top:8px">📅 إضافة المواعيد لتقويم Google / Apple Calendar</button></div>';
-
-  h += '<div class="card" style="border: 2px solid var(--pr);"><h2>🛡️ ميزة التنزيل التلقائي للنسخة الاحتياطية (حماية قصوى)</h2>';
-  h += '<div class="sub">حفظ نسخة احتياطية مباشرة على ذاكرة الهاتف (مجلد التنزيلات Downloads) لتفادي مسح بيانات المتصفح نهائياً.</div>';
-  h += '<button data-a="auto_backup_download" style="background:var(--ok); color:#fff; font-weight:700;">📥 تنزيل نسخة احتياطية أوتوماتيكية لهاتفك الآن</button>';
-  h += '<div class="sub" style="margin-top:6px; color:var(--ok);">✓ تحميك حتى لو تم مسح بيانات متصفح كروم بالكامل.</div>';
-  h += '</div>';
-
-  h += '<div class="card"><h2>💾 النسخ الاحتياطي وتصدير البيانات</h2>';
-  h += '<div class="row">';
-  h += '<button data-a="exp_json">تصدير النسخة (JSON)</button>';
-  h += '<button data-a="exp_csv" class="sec">تصدير كملف Excel / CSV</button>';
-  h += '</div>';
-  h += '<label style="margin-top:12px">استرجاع نسخة احتياطية</label>';
-  h += '<textarea id="bkt" rows="3" placeholder="الصق كود النسخة الاحتياطية هنا..."></textarea>';
-  h += '<button data-a="rs" class="sec">استرجاع البيانات الآن</button>';
-  h += '<div id="bkm" style="margin-top:6px;font-size:13px;color:var(--pr)"></div></div>';
-
-  return h;
-}
-
-var ICON_SVG = '<svg viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2dd4bf"/><stop offset="1" stop-color="#0f766e"/></linearGradient></defs><rect width="512" height="512" rx="120" fill="url(%23mg)"/><circle cx="256" cy="262" r="140" fill="none" stroke="#fff" stroke-width="30"/><path d="M256 176v90l62 40" fill="none" stroke="#fff" stroke-width="30" stroke-linecap="round" stroke-linejoin="round"/><circle cx="380" cy="132" r="42" fill="#fbbf24" stroke="#0f766e" stroke-width="14"/></svg>';
-
-function render(){
-  var theme = S.theme === 'dark' ? 'dark' : (S.theme === 'light' ? 'light' : '');
-  if(theme) document.documentElement.setAttribute('data-theme', theme);
-  else document.documentElement.removeAttribute('data-theme');
-
-  var viewFn = { today: vToday, leave: vLeave, work: vWork, weekends: vWeekends, shift: vShift, rep: vRep, settings: vSettings }[tab];
-  
-  var brandHeader = '<div class="brand-header"><div class="brand">'+ICON_SVG+'<b>Monzer App (v16.1 Data Safe)</b></div><button class="theme-toggle" id="t-toggle" title="تبديل الوضع">🌙</button></div>';
-  
-  document.getElementById('app').innerHTML = brandHeader + viewFn();
-  document.getElementById('nav').innerHTML = TABS.map(function(t){
-    return '<a data-t="'+t[0]+'" class="'+(t[0]===tab?'on':'')+'"><span>'+t[1]+'</span>'+t[2]+'</a>';
-  }).join('');
-}
-
-document.addEventListener('change', function(e){
-  if(e.target.id === 'rm' && e.target.value){
-    S._ym = e.target.value;
-    render();
-  }
-  if(e.target.id === 'l_dur'){
-    var wrap = document.getElementById('le_wrap');
-    if(wrap) {
-      if(e.target.value === '0.5') wrap.style.display = 'none';
-      else wrap.style.display = 'block';
-    }
-  }
-});
-
-document.addEventListener('click', function(e){
-  var toggle = e.target.closest('#t-toggle');
-  if(toggle) {
-    S.theme = (S.theme === 'dark') ? 'light' : 'dark';
-    save(); render(); return;
-  }
-
-  var t = e.target.closest('[data-t]');
-  if(t){ tab = t.dataset.t; render(); window.scrollTo(0,0); return; }
-
-  var b = e.target.closest('[data-a]');
-  if(!b) return;
-
-  var a = b.dataset.a, n = new Date(), d = ds(n), id = Date.now();
-
-  if(a === 'in'){ S.att[d] = S.att[d] || {}; S.att[d].in = ts(n); }
-  else if(a === 'out'){ S.att[d] = S.att[d] || {}; S.att[d].out = ts(n); }
-  else if(a === 'man'){
-    var md = V('md'); if(md) S.att[md] = { in: V('mi')||undefined, out: V('mo')||undefined };
-  }
-  else if(a === 'delatt'){ delete S.att[b.dataset.k]; }
-  else if(a === 'leave'){
-    var ld = V('ld'), lm = document.getElementById('lm');
-    var lType = V('lt');
-    var dur = parseFloat(V('l_dur')) || 1;
-    
-    if(dur === 0.5){
-      if(!ld){ if(lm) lm.textContent = 'يرجى اختيار التاريخ'; return; }
-      if(lType === 'replacement' && replacementBalance() < 0.5){
-        if(lm) lm.textContent = 'رصيد إجازات البدل لديك لا يكفي (المتاح: ' + replacementBalance() + ' يوم)'; return;
-      }
-      S.leaves.push({ id: id, gid: id, date: ld, type: lType, days: 0.5 });
-    } else {
-      var le = V('le') || ld;
-      if(!ld || le < ld){ if(lm) lm.textContent = 'تأكد أن تاريخ النهاية يطابق أو يلي تاريخ البداية'; return; }
-      var dd = leaveDays(ld, le, document.getElementById('lw').checked);
-      if(!dd.length){ if(lm) lm.textContent = 'الفترة تقع بالكامل في العطلة الأسبوعية'; return; }
-      if(lType === 'replacement' && replacementBalance() < dd.length){
-        if(lm) lm.textContent = 'رصيد إجازات البدل لا يكفي'; return;
-      }
-      dd.forEach(function(x, i){
-        S.leaves.push({ id: id+i, gid: id, date: x, type: lType, days: 1 });
-      });
-    }
-  }
-  else if(a === 'save_rep_manual'){
-    S.manualRepEarned = parseFloat(V('rep_m_earned')) || 0;
-    S.manualRepDeducted = parseFloat(V('rep_m_deducted')) || 0;
-    alert('تم تعديل رصيد إجازات البدل يدوياً بنجاح ✅');
-  }
-  else if(a === 'edit_leave_date'){
-    var lid = b.dataset.i;
-    var item = S.leaves.find(function(l){ return (l.gid || l.id) == lid; });
-    if(item){
-      var nDate = prompt('أدخل التاريخ الجديد للإجازة (YYYY-MM-DD):', item.date);
-      if(nDate && /^\d{4}-\d{2}-\d{2}$/.test(nDate)){
-        S.leaves.forEach(function(l){
-          if((l.gid || l.id) == lid) l.date = nDate;
-        });
-        alert('تم تعديل تاريخ الإجازة بنجاح ✅');
-      }
-    }
-  }
-  else if(a === 'quota'){
-    S.quota = {
-      annual: Math.max(0, parseFloat(V('qa')) || 0),
-      casual: Math.max(0, parseFloat(V('qc')) || 0),
-      sick: Math.max(0, parseFloat(V('qs')) || 0)
-    };
-    alert('تم حفظ أرصدة الإجازات بنجاح ✅');
-  }
-  else if(a === 'dell'){
-    S.leaves = S.leaves.filter(function(x){ return (x.gid||x.id) != b.dataset.i; });
-  }
-  else if(a === 'save_cust_hr'){
-    S.customHourlyRate = parseFloat(V('cust_hr')) || 0;
-    S.fixedOtPay = parseFloat(V('fix_ot')) || 0;
-    alert('تم حفظ إعدادات أجر وقيمة السهر الثابتة بنجاح ✅');
-  }
-  else if(a === 'ot'){
-    var od = V('od');
-    var custP = parseFloat(V('op_manual')) || 0;
-    if(od && (custP > 0 || (V('of') && V('ot')))){
-      S.ot.push({ id: id, date: od, from: V('of')||'16:00', to: V('ot')||'19:00', customPay: custP });
-    }
-  }
-  else if(a === 'delo'){ S.ot = S.ot.filter(function(x){ return x.id != b.dataset.i; }); }
-  else if(a === 'wkw'){
-    var wd2 = V('wd2');
-    var manualP = parseFloat(V('wp_manual')) || 0;
-    if(wd2) S.work.push({ id: id, date: wd2, kind: 'weekend', customPay: manualP });
-  }
-  else if(a === 'wkh'){
-    var wd3 = V('wd3');
-    var manualP = parseFloat(V('hp_manual')) || 0;
-    if(wd3) S.work.push({ id: id, date: wd3, kind: 'holiday', customPay: manualP });
-  }
-  else if(a === 'delw'){ S.work = S.work.filter(function(x){ return x.id != b.dataset.i; }); }
-  else if(a === 'save_shift_rates'){
-    S.shiftRates = {
-      mid: parseFloat(V('sr_mid')) || 0,
-      night: parseFloat(V('sr_night')) || 0
-    };
-    S.ramadanOtRate = parseFloat(V('sr_rot')) || 0;
-    alert('تم حفظ الأجور الافتراضية للورديات وسهر رمضان بنجاح ✅');
-  }
-  else if(a === 'add_shift_mid'){
-    var sd = V('sd_mid');
-    if(sd) S.shifts.push({ id: id, date: sd, type: 'mid', in: V('si_mid')||'15:30', out: V('so_mid')||'23:30', rate: parseFloat(V('sp_mid'))||S.shiftRates.mid||0 });
-  }
-  else if(a === 'add_shift_night'){
-    var sd = V('sd_night');
-    if(sd) S.shifts.push({ id: id, date: sd, type: 'night', in: V('si_night')||'23:30', out: V('so_night')||'07:30', rate: parseFloat(V('sp_night'))||S.shiftRates.night||0 });
-  }
-  else if(a === 'del_shift'){
-    S.shifts = S.shifts.filter(function(s){ return s.id != b.dataset.i; });
-  }
-  else if(a === 'add_ramadan_att'){
-    var rd = V('rad_d');
-    if(rd) S.ramadanAtt.push({ id: id, date: rd, in: V('rad_i')||'07:30', out: V('rad_o')||'14:00' });
-  }
-  else if(a === 'del_ramadan_att'){
-    S.ramadanAtt = S.ramadanAtt.filter(function(r){ return r.id != b.dataset.i; });
-  }
-  else if(a === 'add_ramadan_ot'){
-    var rd = V('rot_d');
-    if(rd) S.ramadanOt.push({ id: id, date: rd, from: V('rot_f')||'14:00', to: V('rot_t')||'19:00', otRate: parseFloat(V('rot_p'))||S.ramadanOtRate||0 });
-  }
-  else if(a === 'del_ramadan_ot'){
-    S.ramadanOt = S.ramadanOt.filter(function(r){ return r.id != b.dataset.i; });
-  }
-  else if(a === 'save_tax_bracket'){
-    S.taxBracketChoice = V('tax_bracket_sel') || 'auto';
-    alert('تم حفظ اختيار الشريحة الضريبية بنجاح ✅');
-  }
-  else if(a === 'sal'){
-    S.salary = parseFloat(V('sal')) || 0;
-    S.basicSalary = parseFloat(V('bsal')) || 0;
-    alert('تم حفظ بيانات المرتب بنجاح ✅');
-  }
-  else if(a === 'save_profit'){
-    S.profitMonths = parseFloat(V('pmonths')) || 0;
-    alert('تم حفظ نسبة الأشهر وحساب الأرباح بنجاح ✅');
-  }
-  else if(a === 'save_email'){
-    S.email = V('uemail');
-    alert('تم حفظ البريد الإلكتروني للمزامنة ✅');
-  }
-  else if(a === 'req_notify'){
-    if ('Notification' in window) {
-      Notification.requestPermission().then(function(p){
-        if(p === 'granted') alert('تم تفعيل إشعارات التنبيه 🔔');
-        else alert('لم يتم منح الإذن للإشعارات');
-      });
-    } else alert('المتصفح لا يدعم التنبيهات المباشرة');
-  }
-  else if(a === 'download_ics'){
-    var icsData = "BEGIN:VCALENDAR\nVERSION:2.0\nPRODID:-//Monzer App//NONSGML//EN\n" +
-      "BEGIN:VEVENT\nSUMMARY:تذكير حضور العمل (Monzer App)\nRRULE:FREQ=WEEKLY;BYDAY=SU,MO,TU,WE,TH\nDTSTART:20260101T075000\nDURATION:PT10M\nEND:VEVENT\n" +
-      "END:VCALENDAR";
-    var blob = new Blob([icsData], { type: 'text/calendar;charset=utf-8' });
-    var link = document.createElement('a');
-    link.href = window.URL.createObjectURL(blob);
-    link.setAttribute('download', 'monzer_work_reminders.ics');
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-  }
-  else if(a === 'exp_json'){
-    var blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
-    var aLink = document.createElement('a');
-    aLink.href = URL.createObjectURL(blob);
-    aLink.download = 'monzer_app_backup_' + ds(new Date()) + '.json';
-    aLink.click();
-  }
-  else if(a === 'auto_backup_download'){
-    var blob = new Blob([JSON.stringify(S, null, 2)], { type: 'application/json' });
-    var aLink = document.createElement('a');
-    aLink.href = URL.createObjectURL(blob);
-    aLink.download = 'Monzer_App_Secure_Auto_Backup_' + ds(new Date()) + '.json';
-    document.body.appendChild(aLink);
-    aLink.click();
-    document.body.removeChild(aLink);
-    alert('تم تنزيل النسخة الاحتياطية الأوتوماتيكية بنجاح إلى ذاكرة هاتفك (مجلد التنزيلات) 🛡️✅');
-  }
-  else if(a === 'exp_csv'){
-    var csv = "\uFEFFالتاريخ,النوع,التفاصيل\n";
-    Object.keys(S.att).forEach(function(k){ csv += k + ",حضور وانصراف,حضور: " + (S.att[k].in||'') + " | انصراف: " + (S.att[k].out||'') + "\n"; });
-    S.leaves.forEach(function(l){ csv += l.date + ",إجازة " + NAMES[l.type] + "," + l.days + " يوم\n"; });
-    var blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
-    var aLink = document.createElement('a');
-    aLink.href = URL.createObjectURL(blob);
-    aLink.download = 'monzer_app_report_' + ds(new Date()) + '.csv';
-    aLink.click();
-  }
-  else if(a === 'rs'){
-    try {
-      var ob = JSON.parse(V('bkt'));
-      if(!ob || typeof ob !== 'object' || !ob.att) throw 0;
-      S = Object.assign({ salary:0, att:{}, leaves:[], ot:[], work:[], shifts:[], ramadanAtt:[], ramadanOt:[] }, ob);
-      alert('تم استرجاع البيانات بنجاح ✅');
-    } catch(x) {
-      document.getElementById('bkm').textContent = 'النص المدخل غير صحيح، تأكد من نسخه بالكامل';
-      return;
-    }
-  }
-
-  save();
-  render();
-});
-
-render();
-</script>
-
-<script>
-if ('serviceWorker' in navigator) {
-  window.addEventListener('load', function() {
-    navigator.serviceWorker.register('./sw.js').then(function(registration) {
-      console.log('ServiceWorker registration successful with scope: ', registration.scope);
-    }, function(err) {
-      console.log('ServiceWorker registration failed: ', err);
-    });
-  });
-}
-</script>
-
+  <div class="app">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark" aria-hidden="true">◷</div><div><h1>وقتي بذكاء</h1><p>خطوة واضحة، يوم أهدأ</p></div></div>
+      <div class="today-label" id="todayLabel"></div>
+    </header>
+    <main class="layout">
+      <section class="main-col">
+        <section class="welcome">
+          <div class="eyebrow" id="greeting">أهلًا بك</div>
+          <h2 id="welcomeTitle">ابدأ بأهم خطوة، لا بكل الخطوات</h2>
+          <p id="welcomeText">التطبيق يساعدك على ترتيب ما عليك، مع بقاء القرار والبيانات بيدك.</p>
+          <div class="welcome-actions"><button class="btn btn-light" id="addTaskBtn" type="button">＋ مهمة جديدة</button><button class="btn btn-ghost" id="planBtn" type="button">✦ راجع يومي</button><button class="btn btn-ghost" id="whatNowBtn" type="button">◉ ماذا أفعل الآن؟</button></div>
+        </section>
+        <section class="panel">
+          <div class="panel-heading"><h3>التقاط سريع</h3><span class="section-subtitle">راجع التاريخ الذي فهمه التطبيق قبل الحفظ</span></div>
+          <div class="quick-row"><input id="quickInput" type="text" maxlength="180" placeholder="مثال: أرسل العرض غدًا الساعة 15:30" autocomplete="off" aria-label="اكتب مهمة بسرعة"><button class="btn btn-primary" id="previewQuick" type="button">راجع الفهم</button></div>
+          <div class="quick-help">يدعم قواعد محدودة: اليوم، غدًا، بعد غد، أيام الأسبوع، ووقت 15:30. المهمة بلا موعد تحفظ في «الوارد».</div>
+          <div class="quick-chips"><button class="quick-chip" data-quick="مراجعة البريد الإلكتروني" type="button">مراجعة البريد</button><button class="quick-chip" data-quick="ترتيب مساحة العمل" type="button">ترتيب المكتب</button><button class="quick-chip" data-quick="استراحة قصيرة" type="button">استراحة قصيرة</button><button class="quick-chip" data-quick="التخطيط للغد" type="button">التخطيط للغد</button></div>
+          <div class="quick-preview" id="quickPreview" hidden aria-live="polite"></div>
+        </section>
+        <section class="panel">
+          <div class="panel-heading"><h3>لوحة اليوم</h3><span class="section-subtitle">تُحدّث من مهامك تلقائيًا</span></div>
+          <div class="stats">
+            <div class="stat"><div class="stat-top"><span>مهام اليوم</span><span class="stat-icon">▤</span></div><div class="stat-value" id="todayCount">0</div><div class="stat-note">مجدولة لهذا اليوم</div></div>
+            <div class="stat"><div class="stat-top"><span>أُنجزت اليوم</span><span class="stat-icon" style="background:var(--mint);color:var(--green)">✓</span></div><div class="stat-value" id="doneCount">0</div><div class="stat-note">خطوات تمت بالفعل</div></div>
+            <div class="stat"><div class="stat-top"><span>تركيز مكتمل</span><span class="stat-icon" style="background:var(--amber);color:#b27a16">◷</span></div><div class="stat-value"><span id="focusMinutes">0</span><small style="font-size:11px;font-weight:600"> د</small></div><div class="stat-note">وقت جلسات منجزة</div></div>
+          </div>
+          <div class="load-wrap"><div class="load-heading"><strong>عبء اليوم المتبقي</strong><span id="loadNumbers">0 د من 360 د</span></div><div class="load-bar" id="loadBar"><div id="loadFill"></div></div><div class="load-note" id="loadNote">تقدير تقريبي من مدد المهام المفتوحة، وليس موعدًا مفروضًا.</div></div>
+        </section>
+        <section class="panel" id="tasksPanel">
+          <div class="panel-heading"><h3>مساحة العمل</h3><div class="task-tools"><input class="search" type="search" id="searchInput" placeholder="ابحث في مهامك…" aria-label="ابحث في المهام"><select class="select" id="filterSelect" aria-label="اختر عرض المهام"><option value="today">اليوم</option><option value="inbox">الوارد · بلا موعد</option><option value="upcoming">القادمة · 7 أيام</option><option value="overdue">المتأخرة</option><option value="done">المنجزة</option><option value="all">كل المهام</option></select></div></div>
+          <div class="undo-bar" id="undoBar" hidden><span id="undoText">تم تحديث المهمة</span><button type="button" class="btn btn-light btn-small" id="undoBtn">تراجع</button></div>
+          <div class="task-list" id="taskList"></div>
+        </section>
+      </section>
+      <aside class="side-col">
+        <section class="panel">
+          <div class="panel-heading"><h3>خطة اليوم</h3><span class="section-subtitle">اقتراح قابل للتعديل</span></div>
+          <div class="day-plan" id="dayPlan"></div>
+          <div class="week-progress"><div class="progress-heading"><span>إنجاز مهام اليوم</span><span id="progressLabel">0%</span></div><div class="progress-bar"><div id="progressFill"></div></div></div>
+        </section>
+        <section class="panel">
+          <div class="panel-heading"><h3>ماذا أفعل الآن؟</h3><span style="color:var(--purple)">✦</span></div>
+          <div class="suggestion" id="suggestionCard"><div class="suggestion-label">ترشيح محلي قابل للتفسير</div><h4 id="suggestionTitle">اضغط «ماذا أفعل الآن؟»</h4><p id="suggestionReason">نرتّب الاختيار بقواعد ظاهرة: الأولوية، التأخر، والمدة. لا نرسل بياناتك لأي خدمة.</p><div class="suggest-actions"><button class="btn btn-primary btn-small" id="suggestStart" type="button" disabled>ابدأ التركيز</button><button class="btn btn-soft btn-small" id="suggestEdit" type="button" disabled>عرض المهمة</button></div></div>
+        </section>
+        <section class="panel">
+          <div class="panel-heading"><h3>جلسة تركيز</h3><span class="section-subtitle">يتوقف المؤقت عند إغلاق الصفحة</span></div>
+          <div class="focus-card"><div class="focus-time" id="timerDisplay">25:00</div><p id="timerMessage">اختر مهمة واحدة وابدأ بهدوء</p><div class="focus-controls"><button class="btn btn-primary btn-small" id="timerToggle" type="button">ابدأ التركيز</button><button class="btn btn-soft btn-small" id="timerReset" type="button">إعادة</button></div></div>
+          <div class="week-progress"><div class="progress-heading"><span>مدة الجلسة</span><select class="select" id="timerLength" aria-label="مدة جلسة التركيز"><option value="15">15 دقيقة</option><option value="25" selected>25 دقيقة</option><option value="45">45 دقيقة</option><option value="60">60 دقيقة</option></select></div></div>
+        </section>
+        <section class="panel">
+          <div class="panel-heading"><h3>نسخة احتياطية</h3><span class="section-subtitle">ملف محفوظ على جهازك</span></div>
+          <div class="backup-actions"><button class="btn btn-soft btn-small" id="exportBtn" type="button">↓ تصدير بياناتي</button><button class="btn btn-soft btn-small" id="importBtn" type="button">↑ استيراد ودمج</button><input id="importFile" type="file" accept="application/json,.json" hidden></div>
+          <p class="muted" style="font-size:10px;margin:10px 0 0">بياناتك محلية وغير مشفّرة، ولا تنتقل بين الأجهزة تلقائيًا. استورد ملفًا موثوقًا فقط.</p>
+        </section>
+      </aside>
+    </main>
+    <footer class="footer">«وقتي بذكاء» يقترح ولا يفرض؛ القرار دائمًا لك.</footer>
+  </div>
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <form class="modal" id="taskForm">
+      <div class="modal-header"><h3 id="modalTitle">مهمة جديدة</h3><button type="button" class="icon-btn" id="closeModal" aria-label="إغلاق">✕</button></div>
+      <input type="hidden" id="taskId">
+      <div class="form-grid">
+        <div class="field full"><label for="taskTitle">ما الذي تريد إنجازه؟</label><input id="taskTitle" maxlength="180" required placeholder="مثال: مراجعة العرض"></div>
+        <div class="field"><label for="taskDate">تاريخ الاستحقاق (اختياري)</label><input id="taskDate" type="date"></div>
+        <div class="field"><label for="taskTime">الوقت (اختياري)</label><input id="taskTime" type="time"></div>
+        <div class="field"><label for="taskPriority">الأولوية</label><select id="taskPriority"><option value="high">مهمة جدًا</option><option value="medium" selected>عادية</option><option value="low">منخفضة</option></select></div>
+        <div class="field"><label for="taskDuration">المدة المتوقعة</label><select id="taskDuration"><option value="15">15 دقيقة</option><option value="25" selected>25 دقيقة</option><option value="30">30 دقيقة</option><option value="45">45 دقيقة</option><option value="60">ساعة</option><option value="90">ساعة ونصف</option><option value="120">ساعتان</option></select></div>
+        <div class="field"><label for="taskRepeat">التكرار</label><select id="taskRepeat"><option value="none">لا يتكرر</option><option value="daily">يوميًا</option><option value="weekly">أسبوعيًا</option><option value="monthly">شهريًا</option></select></div>
+        <div class="field"><label for="taskNotes">ملاحظات (اختياري)</label><input id="taskNotes" maxlength="1000" placeholder="تفاصيل تساعدك عندما تبدأ"></div>
+      </div>
+      <div class="modal-actions"><button class="btn btn-primary" type="submit">حفظ المهمة</button><button class="btn btn-soft" type="button" id="cancelModal">إلغاء</button></div>
+    </form>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+  (()=>{
+    'use strict';
+    const STORE='waqti-smart-v1'; // Keep v1 key so existing same-origin tasks load without migration loss.
+    const DAILY_CAPACITY=360;
+    const $=selector=>document.querySelector(selector);
+    const ui={list:$('#taskList'),modal:$('#modalBackdrop'),form:$('#taskForm'),search:$('#searchInput'),filter:$('#filterSelect')};
+    const allowedRepeats=new Set(['none','daily','weekly','monthly']);
+    let state=loadState(),timerSeconds=25*60,timerLengthMinutes=25,timerRunning=false,timerEnd=0,timerInterval=null,toastHandle=null,undoSnapshot=null,quickParsed=null;
+    const priorityLabels={high:'مهمة جدًا',medium:'عادية',low:'منخفضة'};
+    const priorityScore={high:3,medium:2,low:1};
+    const todayISO=()=>{const d=new Date();return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`};
+    function isoIsValid(value){if(typeof value!=='string'||!/^\d{4}-\d{2}-\d{2}$/.test(value))return false;const [year,month,day]=value.split('-').map(Number);const date=new Date(year,month-1,day,12);return date.getFullYear()===year&&date.getMonth()===month-1&&date.getDate()===day}
+    function isoShift(value,days){const date=new Date((isoIsValid(value)?value:todayISO())+'T12:00:00');date.setDate(date.getDate()+days);return`${date.getFullYear()}-${String(date.getMonth()+1).padStart(2,'0')}-${String(date.getDate()).padStart(2,'0')}`}
+    function makeId(){return globalThis.crypto?.randomUUID?.()||`${Date.now()}-${Math.random().toString(16).slice(2)}`}
+    function normalizeTask(raw,index=0){if(!raw||typeof raw!=='object'||Array.isArray(raw)||typeof raw.title!=='string')return null;const title=raw.title.trim().slice(0,180);if(!title)return null;const id=typeof raw.id==='string'&&raw.id.length>0&&raw.id.length<150?raw.id:makeId();const rawDate=typeof raw.date==='string'?raw.date:'';const date=rawDate&&isoIsValid(rawDate)?rawDate:'';const time=typeof raw.time==='string'&&/^([01]\d|2[0-3]):[0-5]\d$/.test(raw.time)?raw.time:'';const duration=Number(raw.duration);return{id,title,date,time,priority:['high','medium','low'].includes(raw.priority)?raw.priority:'medium',duration:Number.isFinite(duration)&&duration>=5&&duration<=480?Math.round(duration):25,notes:typeof raw.notes==='string'?raw.notes.slice(0,1000):'',done:raw.done===true,repeat:allowedRepeats.has(raw.repeat)?raw.repeat:'none',seriesId:typeof raw.seriesId==='string'&&raw.seriesId.length<150?raw.seriesId:id,createdAt:typeof raw.createdAt==='string'?raw.createdAt:new Date().toISOString(),sortOrder:Number.isFinite(Number(raw.sortOrder))?Number(raw.sortOrder):index}}
+    function loadState(){try{const parsed=JSON.parse(localStorage.getItem(STORE)||'{}');return{tasks:Array.isArray(parsed.tasks)?parsed.tasks.map(normalizeTask).filter(Boolean):[],focusMinutes:Math.max(0,Number(parsed.focusMinutes)||0)}}catch{return{tasks:[],focusMinutes:0}}}
+    function saveState(){try{localStorage.setItem(STORE,JSON.stringify(state));return true}catch{showToast('تعذر الحفظ؛ صدّر نسخة احتياطية أو أفرغ مساحة المتصفح.');return false}}
+    function escapeHTML(value){return String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]))}
+    function prettyDate(value){if(!value||!isoIsValid(value))return'';return new Intl.DateTimeFormat('ar',{weekday:'short',day:'numeric',month:'short'}).format(new Date(value+'T12:00:00'))}
+    function showToast(message){const element=$('#toast');element.textContent=message;element.classList.add('show');clearTimeout(toastHandle);toastHandle=setTimeout(()=>element.classList.remove('show'),2800)}
+    function clearUndo(){undoSnapshot=null;$('#undoBar').hidden=true}
+    function setUndo(message,snapshot){undoSnapshot=snapshot;$('#undoText').textContent=message;$('#undoBar').hidden=false}
+    function openModal(task=null,defaults={}){ui.form.reset();$('#taskId').value=task?.id||'';$('#taskTitle').value=task?.title||defaults.title||'';$('#taskDate').value=task?.date||defaults.date||'';$('#taskTime').value=task?.time||defaults.time||'';$('#taskPriority').value=task?.priority||'medium';$('#taskDuration').value=task?.duration||25;$('#taskRepeat').value=task?.repeat||'none';$('#taskNotes').value=task?.notes||'';$('#modalTitle').textContent=task?'تعديل المهمة':'مهمة جديدة';ui.modal.classList.add('open');setTimeout(()=>$('#taskTitle').focus(),30)}
+    function closeModal(){ui.modal.classList.remove('open')}
+    function taskSort(a,b){if(a.done!==b.done)return Number(a.done)-Number(b.done);if(a.date!==b.date){if(!a.date)return-1;if(!b.date)return 1;return a.date.localeCompare(b.date)}if(a.time!==b.time){if(!a.time)return 1;if(!b.time)return-1;return a.time.localeCompare(b.time)}return priorityScore[b.priority]-priorityScore[a.priority]||a.sortOrder-b.sortOrder||a.title.localeCompare(b.title,'ar')}
+    function matchesView(task,view){const today=todayISO();if(view==='inbox')return!task.date&&!task.done;if(view==='today')return task.date===today;if(view==='upcoming')return!task.done&&task.date>today&&task.date<=isoShift(today,7);if(view==='overdue')return!task.done&&Boolean(task.date)&&task.date<today;if(view==='done')return task.done;return true}
+    function visibleTasks(){const query=ui.search.value.trim().toLocaleLowerCase();return state.tasks.filter(task=>matchesView(task,ui.filter.value)&&(!query||task.title.toLocaleLowerCase().includes(query)||task.notes.toLocaleLowerCase().includes(query))).sort(taskSort)}
+    function renderTasks(){const tasks=visibleTasks();if(!tasks.length){const labels={today:['☀','يومك خفيف','أضف مهمة اليوم أو التقطها من الأعلى.'],inbox:['✦','الوارد فارغ','أضف فكرة بلا موعد؛ ستبقى هنا حتى تخطط لها.'],upcoming:['◷','لا توجد مهام قادمة قريبًا','يمكنك إضافة موعد أبعد من نموذج المهمة.'],overdue:['✓','لا توجد مهام متأخرة','كل شيء تحت السيطرة الآن.'],done:['✓','لم تُنجز مهام بعد','ستظهر إنجازاتك هنا.'],all:['✦','لا توجد مهام بعد','ابدأ بمهمة واحدة واضحة.']};const empty=labels[ui.filter.value]||labels.all;ui.list.innerHTML=`<div class="empty"><div class="empty-icon">${empty[0]}</div><strong>${escapeHTML(empty[1])}</strong><p>${escapeHTML(empty[2])}</p></div>`;return}ui.list.innerHTML=tasks.map(task=>{const overdue=!task.done&&Boolean(task.date)&&task.date<todayISO();const dateLabel=!task.date?'الوارد · بلا موعد':overdue?`متأخرة · ${prettyDate(task.date)}`:task.date===todayISO()?'اليوم':prettyDate(task.date);return`<article class="task ${task.done?'completed':''}"><input class="check" type="checkbox" data-action="toggle" data-id="${escapeHTML(task.id)}" ${task.done?'checked':''} aria-label="إنجاز ${escapeHTML(task.title)}"><div><div class="task-title">${escapeHTML(task.title)}</div><div class="task-meta"><span class="badge badge-${escapeHTML(task.priority)}">${priorityLabels[task.priority]}</span><span class="badge ${overdue?'badge-overdue':!task.date?'badge-inbox':''}">${escapeHTML(dateLabel)}</span>${task.time?`<span>◷ ${escapeHTML(task.time)}</span>`:''}<span>${escapeHTML(task.duration)} د</span>${task.repeat!=='none'?`<span>↻ ${task.repeat==='daily'?'يومي':task.repeat==='weekly'?'أسبوعي':'شهري'}</span>`:''}${task.notes?`<span title="${escapeHTML(task.notes)}">ملاحظة</span>`:''}</div></div><div class="task-actions"><button class="icon-btn" type="button" data-action="edit" data-id="${escapeHTML(task.id)}" title="تعديل" aria-label="تعديل المهمة">✎</button>${!task.done&&task.date&&task.date<=todayISO()?`<button class="icon-btn" type="button" data-action="defer" data-id="${escapeHTML(task.id)}" title="تأجيل إلى الغد" aria-label="تأجيل المهمة إلى الغد">↷</button>`:''}<button class="icon-btn" type="button" data-action="delete" data-id="${escapeHTML(task.id)}" title="حذف" aria-label="حذف المهمة">×</button></div></article>`}).join('')}
+    function renderStats(){const today=todayISO();const todayTasks=state.tasks.filter(task=>task.date===today);const done=todayTasks.filter(task=>task.done).length;const pending=todayTasks.filter(task=>!task.done);const minutes=pending.reduce((sum,task)=>sum+task.duration,0);const percent=todayTasks.length?Math.round(done/todayTasks.length*100):0;$('#todayCount').textContent=todayTasks.length;$('#doneCount').textContent=done;$('#focusMinutes').textContent=state.focusMinutes;$('#progressLabel').textContent=percent+'%';$('#progressFill').style.width=percent+'%';$('#loadNumbers').textContent=`${minutes} د من ${DAILY_CAPACITY} د`;$('#loadFill').style.width=Math.min(100,Math.round(minutes/DAILY_CAPACITY*100))+'%';$('#loadBar').classList.toggle('over',minutes>DAILY_CAPACITY);$('#loadNote').textContent=minutes>DAILY_CAPACITY?`التقدير يتجاوز سعة تخطيطية من 6 ساعات بـ${minutes-DAILY_CAPACITY} دقيقة؛ راجع ما يمكن تأجيله.`:minutes===0?'لا توجد مدد متبقية لليوم. أضف تقديرًا زمنيًا لتكوين صورة أوضح.':`متبقي ${Math.max(0,DAILY_CAPACITY-minutes)} دقيقة من سعة تخطيطية قدرها 6 ساعات.`;if(todayTasks.length){$('#welcomeTitle').textContent=done===todayTasks.length?'أحسنت، أنجزت خطة اليوم':`باقي ${todayTasks.length-done} ${todayTasks.length-done===1?'مهمة':'مهام'} في خطة اليوم`;$('#welcomeText').textContent=minutes>DAILY_CAPACITY?'يومك مزدحم بحسب تقديراتك؛ راجع ما يمكن تأجيله بدل ضغط الجدول.':'ابدأ بالمهمة الأنسب واترك مساحة للتنفس بين الخطوات.'}else{$('#welcomeTitle').textContent='ابدأ بأهم خطوة، لا بكل الخطوات';$('#welcomeText').textContent='التطبيق يساعدك على ترتيب ما عليك، مع بقاء القرار والبيانات بيدك.'}}
+    function renderPlan(){const tasks=state.tasks.filter(task=>task.date===todayISO()&&!task.done).sort((a,b)=>priorityScore[b.priority]-priorityScore[a.priority]||(a.time||'99:99').localeCompare(b.time||'99:99')||a.duration-b.duration);const container=$('#dayPlan');if(!tasks.length){container.innerHTML='<div class="tip"><span>✦</span><span>أضف مهام اليوم أولًا. المهام التي بلا موعد محفوظة في «الوارد».</span></div>';return}container.innerHTML=tasks.slice(0,4).map((task,index)=>{const reason=task.time?`موعد ${escapeHTML(task.time)} · `:'';const priority=task.priority==='high'?'أولوية مرتفعة':task.priority==='medium'?'أولوية عادية':'يمكن نقلها إذا ضاق الوقت';return`<div class="plan-item"><div class="plan-time">${task.time?escapeHTML(task.time):['الأولى','التالية','بعدها','لاحقًا'][index]}</div><div class="plan-dot" style="background:${task.priority==='high'?'#d95b67':task.priority==='low'?'#7391ad':'#6957d8'}"></div><div class="plan-description"><b>${escapeHTML(task.title)}</b><span>${reason}${task.duration} د · ${priority}</span></div></div>`}).join('')+(tasks.length>4?`<div class="muted" style="font-size:10px;text-align:center">و${tasks.length-4} مهام أخرى؛ هذا عرض مختصر ولا يغيّر مواعيدك.</div>`:'')}
+    function render(){renderTasks();renderStats();renderPlan()}
+    function normalizeDigits(value){const arabic='٠١٢٣٤٥٦٧٨٩',persian='۰۱۲۳۴۵۶۷۸۹';return String(value).replace(/[٠-٩۰-۹]/g,char=>{const index=arabic.indexOf(char);return String(index>=0?index:persian.indexOf(char))})}
+    function parseQuickInput(raw){let text=normalizeDigits(raw).trim();if(!text)return{error:'اكتب وصف المهمة أولًا.'};let date='',time='';const detected=[];const isoMatch=text.match(/(?:^|\s)(20\d{2}-\d{2}-\d{2})(?=\s|$)/);if(isoMatch){if(!isoIsValid(isoMatch[1]))return{error:'صيغة التاريخ غير صحيحة. استخدم سنة-شهر-يوم أو احذف التاريخ.'};date=isoMatch[1];detected.push(`التاريخ ${prettyDate(date)}`);text=text.replace(isoMatch[0],` ${isoMatch[1]} `.replace(isoMatch[1],''))}
+      const datePatterns=[{regex:/بعد\s+(?:غد|بكرة|بكره)(?:ا|ً)?/u,days:2,label:'بعد غد'},{regex:/(?:غدا|غدًا|غداً|بكرة|بكره)/u,days:1,label:'غدًا'},{regex:/(?:اليوم|النهارده|نهارده)/u,days:0,label:'اليوم'}];if(!date){for(const item of datePatterns){const match=text.match(item.regex);if(match){date=isoShift(todayISO(),item.days);detected.push(`${item.label} · ${prettyDate(date)}`);text=text.slice(0,match.index)+' '+text.slice(match.index+match[0].length);break}}}
+      if(!date){const weekdays=[['الأحد|الاحد',0],['الاثنين|الإثنين',1],['الثلاثاء',2],['الأربعاء|الاربعاء',3],['الخميس',4],['الجمعة',5],['السبت',6]];for(const [pattern,weekday] of weekdays){const regex=new RegExp(`(?:يوم\\s*)?(?:${pattern})(?:\\s+(?:القادم|الجاي))?`,'u');const match=text.match(regex);if(match){const forceNext=/(القادم|الجاي)$/u.test(match[0]);const current=new Date(todayISO()+'T12:00:00').getDay();let offset=(weekday-current+7)%7;if(forceNext&&offset===0)offset=7;date=isoShift(todayISO(),offset);detected.push(`${match[0].trim()} · ${prettyDate(date)}`);text=text.slice(0,match.index)+' '+text.slice(match.index+match[0].length);break}}}
+      const timeRegex=/(?:الساعة\s*)?([01]?\d|2[0-3]):([0-5]\d)\s*(صباحا|صباحًا|مساء|مساءً)?/u;let timeMatch=text.match(timeRegex);if(!timeMatch)timeMatch=text.match(/الساعة\s*(\d{1,2})\s*(صباحا|صباحًا|مساء|مساءً)/u);if(timeMatch){let hour=Number(timeMatch[1]),minute=timeMatch[2]===undefined?0:Number(timeMatch[2]);const meridiem=timeMatch[3]||'';if(meridiem.startsWith('م'))hour=hour===12?12:hour+12;else if(meridiem.startsWith('ص'))hour=hour===12?0:hour;if(hour>23||minute>59)return{error:'الوقت غير صالح. استخدم ساعة 24 مثل 15:30.'};time=`${String(hour).padStart(2,'0')}:${String(minute).padStart(2,'0')}`;detected.push(`الوقت ${time}`);text=text.slice(0,timeMatch.index)+' '+text.slice(timeMatch.index+timeMatch[0].length)}
+      const title=text.replace(/[،,;؛:]+/g,' ').replace(/\s+/g,' ').replace(/^[\s.!؟?-]+|[\s.!؟?-]+$/g,'').trim();if(!title)return{error:'لم يبق وصف للمهمة بعد قراءة التاريخ والوقت. اكتب اسم المهمة ثم التاريخ.'};return{title,date,time,detected}}
+    function showQuickPreview(){const parsed=parseQuickInput($('#quickInput').value);const box=$('#quickPreview');box.hidden=false;if(parsed.error){quickParsed=null;box.innerHTML=`<strong>راجع صيغة الإدخال</strong><p>${escapeHTML(parsed.error)}</p>`;return}quickParsed=parsed;const when=parsed.date?`موعدها ${escapeHTML(prettyDate(parsed.date))}${parsed.time?' عند '+escapeHTML(parsed.time):''}`:`بلا موعد؛ ستحفظ في «الوارد»${parsed.time?' · الوقت '+escapeHTML(parsed.time):''}`;const interpretation=parsed.detected.length?`فهمت: ${parsed.detected.map(escapeHTML).join('، ')}.`:'لم أتعرف على تاريخ أو وقت؛ لن أضيف موعدًا من تلقاء نفسي.';box.innerHTML=`<strong>معاينة قبل الحفظ</strong><p><b>${escapeHTML(parsed.title)}</b><br>${when}<br>${interpretation}</p><div class="preview-actions"><button class="btn btn-primary btn-small" type="button" id="saveQuick">أضف بهذه البيانات</button><button class="btn btn-soft btn-small" type="button" id="editQuick">راجع التفاصيل</button><button class="btn btn-soft btn-small" type="button" id="cancelQuick">إلغاء</button></div>`;$('#saveQuick').addEventListener('click',()=>{if(!quickParsed)return;saveTask({...quickParsed,priority:'medium',duration:25,repeat:'none',notes:''},null);$('#quickInput').value='';box.hidden=true;quickParsed=null});$('#editQuick').addEventListener('click',()=>openModal(null,quickParsed));$('#cancelQuick').addEventListener('click',()=>{box.hidden=true;quickParsed=null})}
+    function saveTask(fields,id){const title=String(fields.title||'').trim();if(!title){showToast('اكتب عنوان المهمة');return false}const date=fields.date||'';if(date&&!isoIsValid(date)){showToast('التاريخ غير صالح');return false}const repeat=allowedRepeats.has(fields.repeat)?fields.repeat:'none';if(repeat!=='none'&&!date){showToast('اختر تاريخًا للمهمة قبل تفعيل التكرار');return false}const existing=id?state.tasks.find(task=>task.id===id):null;const task=normalizeTask({id:id||makeId(),seriesId:existing?.seriesId||existing?.id||undefined,title,date,time:fields.time||'',priority:fields.priority||'medium',duration:fields.duration,notes:fields.notes||'',repeat,done:existing?.done||false,createdAt:existing?.createdAt||new Date().toISOString(),sortOrder:existing?.sortOrder??state.tasks.length});if(!task){showToast('تعذر قراءة المهمة');return false}clearUndo();if(id){state.tasks=state.tasks.map(item=>item.id===id?task:item);showToast('تم تحديث المهمة')}else{state.tasks.push(task);showToast(task.date?'أُضيفت إلى خطتك':'حُفظت في الوارد')}saveState();render();return true}
+    function nextRepeatDate(date,repeat){if(!date||!isoIsValid(date))return'';if(repeat==='daily')return isoShift(date,1);if(repeat==='weekly')return isoShift(date,7);if(repeat==='monthly'){const current=new Date(date+'T12:00:00');const day=current.getDate();current.setDate(1);current.setMonth(current.getMonth()+1);const lastDay=new Date(current.getFullYear(),current.getMonth()+1,0).getDate();current.setDate(Math.min(day,lastDay));return`${current.getFullYear()}-${String(current.getMonth()+1).padStart(2,'0')}-${String(current.getDate()).padStart(2,'0')}`}return''}
+    function toggleTask(id,done){const task=state.tasks.find(item=>item.id===id);if(!task)return;clearUndo();task.done=done;if(done&&task.repeat!=='none'&&task.date){const nextDate=nextRepeatDate(task.date,task.repeat);const seriesId=task.seriesId||task.id;const exists=state.tasks.some(item=>(item.seriesId||item.id)===seriesId&&item.date===nextDate);if(!exists)state.tasks.push({...task,id:makeId(),seriesId,date:nextDate,done:false,createdAt:new Date().toISOString(),sortOrder:state.tasks.length});showToast(exists?'اكتملت المهمة؛ الموعد التالي موجود بالفعل':`اكتملت؛ أُنشئت المهمة التالية ${prettyDate(nextDate)}`)}else showToast(done?'أحسنت، تم إنجاز المهمة':'عادت المهمة إلى قائمتك');saveState();render()}
+    function deferTask(id){const task=state.tasks.find(item=>item.id===id);if(!task)return;const snapshot=JSON.stringify(state.tasks);task.date=isoShift(todayISO(),1);task.time='';task.done=false;setUndo(`أُجّلت «${task.title}» إلى الغد.`,snapshot);saveState();render();showToast('تم التأجيل؛ يمكنك التراجع من الشريط فوق القائمة')}
+    function undoLast(){if(!undoSnapshot)return;try{state.tasks=JSON.parse(undoSnapshot);undoSnapshot=null;$('#undoBar').hidden=true;saveState();render();showToast('تم التراجع')}catch{clearUndo();showToast('تعذر التراجع')}}
+    function chooseSuggestion(){const candidates=state.tasks.filter(task=>!task.done&&(!task.date||task.date<=todayISO()));if(!candidates.length){$('#suggestionTitle').textContent='لا توجد مهمة مناسبة الآن';$('#suggestionReason').textContent='أضف مهمة إلى الوارد أو خطط لمهمة موعدها اليوم أو سابقًا.';$('#suggestStart').disabled=true;$('#suggestEdit').disabled=true;return}const today=todayISO();const scored=candidates.map(task=>{const overdueDays=task.date&&task.date<today?Math.floor((new Date(today+'T12:00:00')-new Date(task.date+'T12:00:00'))/86400000):0;const overdueScore=Math.min(30,overdueDays*5);const fit=task.duration<=25?8:0;const noDate=!task.date?-4:0;return{task,score:priorityScore[task.priority]*20+overdueScore+fit+noDate,overdueDays,fit}}).sort((a,b)=>b.score-a.score||a.task.duration-b.task.duration||taskSort(a.task,b.task));const pick=scored[0];const reasons=[];if(pick.overdueDays)reasons.push(`متأخرة ${pick.overdueDays} ${pick.overdueDays===1?'يوم':'أيام'}`);else if(pick.task.date===today)reasons.push('موعدها اليوم');else reasons.push('في الوارد بلا موعد');reasons.push(`أولوية ${priorityLabels[pick.task.priority]}`);if(pick.fit)reasons.push('تتناسب مع جلسة 25 دقيقة');$('#suggestionTitle').textContent=pick.task.title;$('#suggestionReason').textContent=`السبب: ${reasons.join(' · ')}. هذا ترتيب محلي بسيط، لا حكم آلي.`;$('#suggestStart').disabled=false;$('#suggestEdit').disabled=false;$('#suggestStart').dataset.id=pick.task.id;$('#suggestEdit').dataset.id=pick.task.id;$('#suggestionCard').scrollIntoView({behavior:'smooth',block:'nearest'})}
+    function planToday(){const tasks=state.tasks.filter(task=>task.date===todayISO()&&!task.done).sort((a,b)=>priorityScore[b.priority]-priorityScore[a.priority]||(a.time||'99:99').localeCompare(b.time||'99:99')||a.duration-b.duration);if(!tasks.length){showToast('لا توجد مهام مجدولة لليوم؛ راجع الوارد أو أضف مهمة');if(state.tasks.some(task=>!task.date&&!task.done)){ui.filter.value='inbox';renderTasks();$('#tasksPanel').scrollIntoView({behavior:'smooth',block:'center'})}else openModal();return}ui.filter.value='today';ui.search.value='';render();$('#tasksPanel').scrollIntoView({behavior:'smooth',block:'start'});showToast('عرضنا الأهم أولًا حسب الأولوية والوقت؛ لم نغيّر مواعيد مهامك')}
+    function exportData(){const payload={app:'waqti-smart',schemaVersion:2,exportedAt:new Date().toISOString(),tasks:state.tasks,focusMinutes:state.focusMinutes};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download=`waqti-backup-${todayISO()}.json`;document.body.appendChild(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);showToast('تم تنزيل نسخة من مهامك')}
+    async function importData(file){if(!file)return;if(file.size>5*1024*1024){showToast('الملف أكبر من الحد المسموح (5 ميغابايت)');return}try{const imported=JSON.parse(await file.text());if(!imported||!Array.isArray(imported.tasks)||imported.tasks.length>5000)throw new Error('صيغة الملف غير مدعومة أو يحتوي على عدد كبير من المهام.');const cleaned=imported.tasks.map(normalizeTask).filter(Boolean);if(imported.tasks.length&&cleaned.length===0)throw new Error('لم أجد مهام صالحة في الملف.');if(!confirm(`وجدت ${cleaned.length} مهمة صالحة. سيتم دمجها مع مهام هذا الجهاز دون حذف الموجود. هل تتابع؟`))return;const ids=new Set(state.tasks.map(task=>task.id));let added=0;for(const task of cleaned){if(!ids.has(task.id)){state.tasks.push(task);ids.add(task.id);added++}}state.focusMinutes=Math.max(state.focusMinutes,Number(imported.focusMinutes)||0);clearUndo();saveState();render();showToast(`تم دمج ${added} مهمة جديدة`)}catch(error){showToast(error.message||'تعذر قراءة ملف النسخة الاحتياطية')}finally{$('#importFile').value=''}}
+    $('#addTaskBtn').addEventListener('click',()=>openModal());$('#closeModal').addEventListener('click',closeModal);$('#cancelModal').addEventListener('click',closeModal);ui.modal.addEventListener('click',event=>{if(event.target===ui.modal)closeModal()});document.addEventListener('keydown',event=>{if(event.key==='Escape')closeModal()});ui.form.addEventListener('submit',event=>{event.preventDefault();const id=$('#taskId').value||null;const saved=saveTask({title:$('#taskTitle').value,date:$('#taskDate').value,time:$('#taskTime').value,priority:$('#taskPriority').value,duration:Number($('#taskDuration').value),repeat:$('#taskRepeat').value,notes:$('#taskNotes').value},id);if(saved)closeModal()});
+    $('#previewQuick').addEventListener('click',showQuickPreview);$('#quickInput').addEventListener('keydown',event=>{if(event.key==='Enter'){event.preventDefault();showQuickPreview()}});document.querySelectorAll('[data-quick]').forEach(button=>button.addEventListener('click',()=>{$('#quickInput').value=button.dataset.quick;$('#quickInput').focus()}));
+    ui.list.addEventListener('change',event=>{const input=event.target.closest('[data-action="toggle"]');if(input)toggleTask(input.dataset.id,input.checked)});ui.list.addEventListener('click',event=>{const button=event.target.closest('[data-action]');if(!button||button.dataset.action==='toggle')return;const task=state.tasks.find(item=>item.id===button.dataset.id);if(!task)return;if(button.dataset.action==='edit')openModal(task);else if(button.dataset.action==='defer')deferTask(task.id);else if(button.dataset.action==='delete'&&confirm(`حذف المهمة «${task.title}»؟`)){clearUndo();state.tasks=state.tasks.filter(item=>item.id!==task.id);saveState();render();showToast('تم حذف المهمة')}});
+    ui.search.addEventListener('input',renderTasks);ui.filter.addEventListener('change',renderTasks);$('#planBtn').addEventListener('click',planToday);$('#whatNowBtn').addEventListener('click',chooseSuggestion);$('#undoBtn').addEventListener('click',undoLast);$('#suggestStart').addEventListener('click',()=>{const task=state.tasks.find(item=>item.id===$('#suggestStart').dataset.id);if(task)startFocus(task.duration)});$('#suggestEdit').addEventListener('click',()=>{const task=state.tasks.find(item=>item.id===$('#suggestEdit').dataset.id);if(task)openModal(task)});
+    function displayTimer(){const seconds=Math.max(0,timerSeconds);$('#timerDisplay').textContent=`${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`}
+    function finishFocus(){clearInterval(timerInterval);timerRunning=false;state.focusMinutes+=timerLengthMinutes;saveState();renderStats();timerSeconds=(Number($('#timerLength').value)||25)*60;displayTimer();$('#timerToggle').textContent='ابدأ التركيز';$('#timerMessage').textContent='انتهت الجلسة! خذ استراحة قصيرة.';showToast(`أكملت جلسة تركيز من ${timerLengthMinutes} دقيقة`);if('Notification'in window&&Notification.permission==='granted')try{new Notification('وقتي بذكاء',{body:'انتهت جلسة التركيز. خذ استراحة قصيرة.'})}catch{}}
+    function runTimer(){clearInterval(timerInterval);timerInterval=setInterval(()=>{timerSeconds=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));displayTimer();if(timerSeconds<=0)finishFocus()},500)}
+    function startFocus(minutes=Number($('#timerLength').value)||25){if(timerRunning)return;timerLengthMinutes=Math.max(1,Math.min(480,Number(minutes)||25));timerSeconds=timerLengthMinutes*60;timerEnd=Date.now()+timerSeconds*1000;timerRunning=true;$('#timerToggle').textContent='إيقاف مؤقت';$('#timerMessage').textContent=`جلسة ${timerLengthMinutes} دقيقة. ركّز على خطوة واحدة.`;displayTimer();runTimer()}
+    $('#timerToggle').addEventListener('click',()=>{if(timerRunning){clearInterval(timerInterval);timerRunning=false;timerSeconds=Math.max(0,Math.ceil((timerEnd-Date.now())/1000));displayTimer();$('#timerToggle').textContent='تابع التركيز';$('#timerMessage').textContent='توقّف قليلًا ثم تابع عندما تكون مستعدًا.'}else if(timerSeconds>0&&timerSeconds<timerLengthMinutes*60){timerEnd=Date.now()+timerSeconds*1000;timerRunning=true;$('#timerToggle').textContent='إيقاف مؤقت';$('#timerMessage').textContent='استكمل من حيث توقفت.';runTimer()}else startFocus(Number($('#timerLength').value)||25)});$('#timerReset').addEventListener('click',()=>{clearInterval(timerInterval);timerRunning=false;timerLengthMinutes=Number($('#timerLength').value)||25;timerSeconds=timerLengthMinutes*60;displayTimer();$('#timerToggle').textContent='ابدأ التركيز';$('#timerMessage').textContent='اختر مهمة واحدة وابدأ بهدوء'});$('#timerLength').addEventListener('change',()=>{if(!timerRunning){timerLengthMinutes=Number($('#timerLength').value)||25;timerSeconds=timerLengthMinutes*60;displayTimer();$('#timerMessage').textContent='اختر مهمة واحدة وابدأ بهدوء'}});
+    $('#exportBtn').addEventListener('click',exportData);$('#importBtn').addEventListener('click',()=>$('#importFile').click());$('#importFile').addEventListener('change',event=>importData(event.target.files?.[0]));
+    function friendlyToday(){return new Intl.DateTimeFormat('ar',{weekday:'long',year:'numeric',month:'long',day:'numeric'}).format(new Date())}
+    function initializeHeader(){const hour=new Date().getHours();$('#greeting').textContent=hour<12?'صباح الخير':'مساء الخير';$('#todayLabel').textContent=friendlyToday()}
+    initializeHeader();timerSeconds=25*60;displayTimer();render();
+  })();
+  </script>
+  <script>
+    (()=>{if('serviceWorker'in navigator&&(location.protocol==='https:'||location.hostname==='localhost'))window.addEventListener('load',()=>navigator.serviceWorker.register('./service-worker.js',{scope:'./'}).catch(()=>{}));let installPrompt=null;const installButton=document.createElement('button');installButton.className='btn btn-ghost';installButton.type='button';installButton.textContent='⇩ ثبّت التطبيق';installButton.style.display='none';document.querySelector('.welcome-actions')?.appendChild(installButton);window.addEventListener('beforeinstallprompt',event=>{event.preventDefault();installPrompt=event;installButton.style.display='inline-flex'});installButton.addEventListener('click',async()=>{if(!installPrompt)return;installPrompt.prompt();await installPrompt.userChoice;installPrompt=null;installButton.style.display='none'});window.addEventListener('appinstalled',()=>{installButton.style.display='none'})})();
+  </script>
 </body>
 </html>
